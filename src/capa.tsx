@@ -7,6 +7,7 @@ import { FrascoPrincipal } from './frascos';
 import { IconeBrilho } from './icones';
 import { balancarPocao } from './movimento';
 import { Pocao } from './pocoes';
+import { useTextos } from './i18n/idioma';
 
 /* -------------------------------------------------------------------- capa */
 /*
@@ -29,12 +30,13 @@ const CAPA_POCOES: [MetodoId, number, number][] = [
 // duas doses de cada ingrediente, em faixas (como uma receita sendo montada)
 const CAPA_DOSES: Dose[] = Array.from({ length: 8 }, (_, k) => ({ id: k, ing: INGREDIENTES[Math.floor(k / 2)].id }));
 
-export function Capa({ saindo, comecar }: { saindo: boolean; comecar: () => void }) {
+export function Capa({ saindo, comecar, progresso }: { saindo: boolean; comecar: () => void; progresso: number }) {
+  const t = useTextos();
   return (
     <div className={`mi-capa${saindo ? ' saindo' : ''}`} role="dialog" aria-label="Ideatron">
       <div className="mi-capa-brilho" />
       <h1 className="mi-capa-titulo">Ideatron</h1>
-      <p className="mi-capa-sub">misture ingredientes e descubra os métodos de ideação do Design Thinking</p>
+      <p className="mi-capa-sub">{t.capa}</p>
       <div className="mi-capa-arte">
         {CAPA_POCOES.map(([id, x, y], k) => (
           <div key={id} className="mi-capa-pocao" style={{ left: x - 52, top: y - 70, animationDelay: `${0.25 + k * 0.06}s` }}>
@@ -48,9 +50,9 @@ export function Capa({ saindo, comecar }: { saindo: boolean; comecar: () => void
         </div>
       </div>
       <button className="mi-capa-comecar" onClick={comecar} autoFocus>
-        <IconeBrilho /> começar
+        <IconeBrilho /> {progresso ? t.continuar : t.comecar}
       </button>
-      <p className="mi-capa-rodape">um minijogo sobre a etapa de ideação</p>
+      <p className="mi-capa-rodape">{progresso ? t.contagem(progresso, CAPA_POCOES.length) : t.rodape}</p>
     </div>
   );
 }

@@ -2,7 +2,8 @@
  * Transformação na poção, janela de detalhe do método e easter eggs.
  */
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { CAPACIDADE, EASTER_EGGS, ING } from './dados';
+import { useTextos } from './i18n/idioma';
+import { CAPACIDADE, ING } from './dados';
 import type { Ing, Metodo } from './dados';
 import { FrascoPrincipal } from './frascos';
 import { IconeIng } from './icones';
@@ -53,7 +54,7 @@ export function Transformacao({
   const pular = useRef<() => void>(() => {});
 
   // a poção aparece no centro do corpo do frasco, a 72% do tamanho que terá na janela (210 × 290)
-  const k = 0.72;
+  const k = Math.min(0.72, ret.h * 0.9 / 290);
   const cx = ret.x + ret.w * (108.5 / 218);
   const cy = ret.y + ret.h * (174 / 352);
   const inicio = `translate(${cx - 105 * k}px,${cy - 145 * k}px) scale(${k})`;
@@ -205,6 +206,7 @@ export function JanelaMetodo({
   m,
   novo,
   naMistura,
+  concluiu,
   fechar,
   chegando = false,
   escondePocao = false,
@@ -212,11 +214,13 @@ export function JanelaMetodo({
   m: Metodo;
   novo: boolean;
   naMistura: boolean;
+  concluiu: boolean;
   fechar: (irCatalogo?: boolean) => void;
   /** a poção está chegando voando da transformação: a janela só aparece, sem o "pop" */
   chegando?: boolean;
   escondePocao?: boolean;
 }) {
+  const t = useTextos();
   return (
     <div className={`mi-modal${chegando ? ' chegando' : ''}`} role="dialog" tabIndex={-1} aria-modal="true" aria-label={m.nome} onClick={(e) => e.stopPropagation()}>
       <div className="mi-modal-arte">
@@ -228,35 +232,37 @@ export function JanelaMetodo({
         <div className="mi-tags">
           {m.receita.map(([i, n]) => (
             <span className="mi-tag" key={i}>
-              <IconeIng ing={i} c={ING[i].cor} s={13} /> {ING[i].nome} {n}
+              <IconeIng ing={i} c={ING[i].cor} s={13} /> {t.ingredientes[i].nome} {n}
             </span>
           ))}
         </div>
       </div>
       <div className="mi-modal-corpo">
-        {novo && <span className="mi-selo">✦ nova poção descoberta!</span>}
+        {novo && <span className="mi-selo">✦ {t.nova}</span>}
         <h2>{m.nome}</h2>
         <div className="mi-frase">{m.frase}</div>
         <p>{m.descricao}</p>
-        <h3>como usar</h3>
+        <h3>{t.como}</h3>
         <ol>
           {m.passos.map((p) => (
             <li key={p}>{p}</li>
           ))}
         </ol>
         <div className="mi-acoes">
-          {naMistura ? (
+          {concluiu ? (
+            <button className="mi-btn primario" onClick={() => fechar()}>{t.conquista}</button>
+          ) : naMistura ? (
             <>
               <button className="mi-btn primario" onClick={() => fechar(true)}>
-                ver no catálogo
+                {t.verCatalogo}
               </button>
               <button className="mi-btn" onClick={() => fechar()}>
-                continuar misturando
+                {t.seguir}
               </button>
             </>
           ) : (
             <button className="mi-btn primario" onClick={() => fechar()}>
-              fechar
+              {t.fechar}
             </button>
           )}
         </div>
@@ -266,7 +272,8 @@ export function JanelaMetodo({
 }
 
 export function JanelaEaster({ ing, fechar }: { ing: Ing; fechar: () => void }) {
-  const e = EASTER_EGGS[ing];
+  const t = useTextos();
+  const e = t.extras[ing];
   return (
     <div className="mi-modal" role="dialog" tabIndex={-1} aria-modal="true" aria-label={e.titulo} onClick={(ev) => ev.stopPropagation()}>
       <div className="mi-modal-arte">
@@ -277,11 +284,11 @@ export function JanelaEaster({ ing, fechar }: { ing: Ing; fechar: () => void }) 
       <div className="mi-modal-corpo" style={{ alignSelf: 'center' }}>
         <span className="mi-selo">✦ easter egg!</span>
         <h2>{e.titulo}</h2>
-        <div className="mi-frase">12 doses de {ING[ing].nome}</div>
+        <div className="mi-frase">{t.doses(CAPACIDADE, t.ingredientes[ing].nome)}</div>
         <p>{e.texto}</p>
         <div className="mi-acoes">
           <button className="mi-btn primario" onClick={fechar}>
-            esvaziar o frasco
+            {t.esvaziarFrasco}
           </button>
         </div>
       </div>
