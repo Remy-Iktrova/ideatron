@@ -20,7 +20,7 @@ Abre em http://localhost:5173. No modo de desenvolvimento, `http://localhost:517
 | Comando | O que faz |
 |---|---|
 | `npm run dev` | Servidor de desenvolvimento |
-| `npm test` | Testes da lógica das receitas (executor nativo do Node) |
+| `npm test` | Testes de receitas, progresso e traduções (executor nativo do Node) |
 | `npm run lint` | Lint (oxlint) |
 | `npm run build` | Confere os tipos (TypeScript) e gera o site em `dist/` |
 | `npm run preview` | Serve o `dist/` com os mesmos cabeçalhos de segurança do site publicado |
@@ -39,7 +39,9 @@ src/
   capa.tsx          tela de início
   som.ts            efeitos sonoros (Web Audio) e trilha
   movimento.ts      tokens e utilitários de animação
-  armazenamento.ts  progresso e preferências (sessionStorage)
+  armazenamento.ts  progresso e preferências (localStorage, com fallback de sessão)
+  i18n/             textos em português do Brasil e inglês dos EUA
+  conclusao.tsx     celebração das oito descobertas
   estilo.ts         CSS do jogo
   arte.ts           artes vetorizadas (gerado por ferramentas/gerar_arte.py)
   sons.ts           lista dos sons (gerado por ferramentas/gerar_sons.py)
@@ -50,6 +52,12 @@ public/             sons, trilha e fonte servidos pelo site
 ```
 
 As decisões de design e de implementação estão registradas em [DECISOES.md](DECISOES.md).
+
+## Idioma e progresso
+
+O seletor com o globo troca o idioma sem perder a mistura. O jogo começa em inglês se o navegador estiver em inglês e em português nos demais casos. A escolha manual, o catálogo, o tema, o som e a visita ao tutorial ficam neste navegador, por endereço do site. Limpar os dados do site remove o progresso. Se o armazenamento estiver bloqueado, ainda é possível jogar.
+
+Ao descobrir o oitavo método, feche a explicação para ver a conquista. O troféu no catálogo abre a celebração novamente. Reiniciar o catálogo pede confirmação e preserva as preferências.
 
 ## Publicar
 

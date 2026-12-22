@@ -1,79 +1,52 @@
-/*
- * Progresso e preferências no sessionStorage.
- */
-import { METODO } from './dados';
-import type { MetodoId } from './dados';
+import { METODO } from './dados.ts';
+import type { MetodoId } from './dados.ts';
 
-/* ----------------------------------------------------------------- save */
-/* Guarda o catálogo no sessionStorage: vale enquanto a aba estiver aberta. */
+export type Idioma = 'pt-BR' | 'en-US';
+const prefixo = 'maquina-de-ideias:';
 
-const CHAVE_SAVE = 'maquina-de-ideias:descobertos';
-const CHAVE_TEMA = 'maquina-de-ideias:tema';
-const CHAVE_DICA = 'maquina-de-ideias:ja-arrastou';
-const CHAVE_MUDO = 'maquina-de-ideias:mudo';
-
-export function lerMudo(): boolean {
+// Aproveita o progresso das abas abertas antes da atualização. Uma chave local,
+// inclusive o catálogo vazio depois de um reset, prevalece sobre a sessão antiga.
+function ler(chave: string) {
   try {
-    return window.sessionStorage.getItem(CHAVE_MUDO) === '1';
+    const valor = localStorage.getItem(prefixo + chave);
+    if (valor !== null) return valor;
+  } catch { /* tenta o armazenamento da aba */ }
+  try {
+    return sessionStorage.getItem(prefixo + chave);
+  } catch { return null; }
+}
+
+function gravar(chave: string, valor: string) {
+  try {
+    localStorage.setItem(prefixo + chave, valor);
   } catch {
-    return false;
+    try { sessionStorage.setItem(prefixo + chave, valor); }
+    catch { /* sem armazenamento, a partida continua em memória */ }
   }
 }
 
-export function gravarMudo(mudo: boolean) {
-  try {
-    window.sessionStorage.setItem(CHAVE_MUDO, mudo ? '1' : '0');
-  } catch {
-    /* sem storage: o som só não fica salvo */
-  }
-}
+export const lerMudo = () => ler('mudo') === '1';
+export const gravarMudo = (mudo: boolean) => gravar('mudo', mudo ? '1' : '0');
+export const lerTema = () => ler('tema') === 'claro';
+export const gravarTema = (claro: boolean) => gravar('tema', claro ? 'claro' : 'escuro');
+export const lerJaArrastou = () => ler('ja-arrastou') === '1';
+export const gravarJaArrastou = () => gravar('ja-arrastou', '1');
+export const lerTutorial = () => ler('tutorial') === '1';
+export const gravarTutorial = () => gravar('tutorial', '1');
+export const gravarIdioma = (idioma: Idioma) => gravar('idioma', idioma);
 
-/** a dica de arrastar some depois do primeiro arraste até o frasco, e não volta ao recarregar */
-export function lerJaArrastou(): boolean {
-  try {
-    return window.sessionStorage.getItem(CHAVE_DICA) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export function gravarJaArrastou() {
-  try {
-    window.sessionStorage.setItem(CHAVE_DICA, '1');
-  } catch {
-    /* sem storage: a dica só volta ao recarregar */
-  }
-}
-
-export function lerTema(): boolean {
-  try {
-    return window.sessionStorage.getItem(CHAVE_TEMA) === 'claro';
-  } catch {
-    return false;
-  }
-}
-
-export function gravarTema(claro: boolean) {
-  try {
-    window.sessionStorage.setItem(CHAVE_TEMA, claro ? 'claro' : 'escuro');
-  } catch {
-    /* sem storage: o tema só não fica salvo */
-  }
+export function lerIdioma(): Idioma {
+  const salvo = ler('idioma');
+  if (salvo === 'pt-BR' || salvo === 'en-US') return salvo;
+  return /^en(-|$)/i.test(navigator.language) ? 'en-US' : 'pt-BR';
 }
 
 export function lerSave(): MetodoId[] {
   try {
-    const v = JSON.parse(window.sessionStorage.getItem(CHAVE_SAVE) || '[]');
-    return Array.isArray(v) ? v.filter((x): x is MetodoId => typeof x === 'string' && x in METODO) : [];
-  } catch {
-    return [];
-  }
+    const v: unknown = JSON.parse(ler('descobertos') ?? '[]');
+    if (!Array.isArray(v)) return [];
+    return [...new Set(v.filter((x): x is MetodoId => typeof x === 'string' && Object.hasOwn(METODO, x)))];
+  } catch { return []; }
 }
 
-export function gravarSave(ids: MetodoId[]) {
-  try {
-    window.sessionStorage.setItem(CHAVE_SAVE, JSON.stringify(ids));
-  } catch {
-    /* sem acesso ao storage (ex.: ambiente bloqueado): segue sem salvar */
-  }
-}
+export const gravarSave = (ids: MetodoId[]) => gravar('descobertos', JSON.stringify(ids));

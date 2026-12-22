@@ -1,0 +1,252 @@
+/* Só entra no jogo quando o palco de 1344 × 756 ficaria pequeno demais. */
+.mi-root {
+  overflow: hidden auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  -webkit-text-size-adjust: 100%;
+}
+.mi-root.bloqueado { overflow: hidden }
+.mi-stage {
+  --margem: clamp(10px, 3vw, 20px);
+  position: relative;
+  inset: auto;
+  width: min(100%, 960px);
+  height: auto;
+  min-height: 100%;
+  margin: auto;
+}
+.mi-tema, .mi-som, .mi-topo-btn { top: 12px; height: 44px }
+.mi-tema { left: var(--margem) }
+.mi-tema-bola { top: 4px }
+.mi-som { left: calc(var(--margem) + 84px); width: 44px }
+.mi-topo-btn { right: var(--margem); padding: 0 10px; font-size: 13px }
+.mi-abas {
+  position: static;
+  width: 100%;
+  height: 60px;
+  padding: 6px;
+  grid-area: abas;
+}
+.mi-aba { font-size: 16px; gap: 6px }
+
+/* As oito poções ladeiam o frasco sem reduzir o título ou os controles. */
+.mi-stage:has(.mi-capa) .mi-jogo { display: none }
+.mi-capa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 74px 12px max(20px, env(safe-area-inset-bottom));
+  gap: clamp(14px, 2.6dvh, 30px);
+}
+.mi-capa-brilho { width: 100%; height: 65%; left: 0; top: 21% }
+.mi-capa-titulo, .mi-capa-sub, .mi-capa-comecar, .mi-capa-rodape { position: relative; inset: auto }
+.mi-capa-titulo { font-size: clamp(42px, 12vw, 64px) }
+.mi-capa-sub { font-size: 16px; line-height: 1.5; max-width: 410px; text-wrap: balance }
+.mi-capa-arte {
+  display: grid;
+  grid-template: repeat(4, 1fr) / 1fr 1.85fr 1fr;
+  grid-auto-flow: column;
+  place-items: center;
+  width: min(100%, 540px);
+  height: clamp(240px, 44dvh, 480px);
+}
+.mi-capa-pocao, .mi-capa-frasco { position: static }
+.mi-capa-pocao { height: clamp(48px, 9dvh, 104px); width: 100% }
+.mi-capa-flutua, .mi-capa-arte svg { width: 100%; height: 100% }
+.mi-capa-pocao:nth-child(2), .mi-capa-pocao:nth-child(4) { margin-left: 32% }
+.mi-capa-pocao:nth-child(6), .mi-capa-pocao:nth-child(8) { margin-left: -32% }
+.mi-capa-frasco { grid-area: 1 / 2 / 5; width: 80%; height: 76% }
+.mi-capa-comecar { width: min(100%, 280px); height: 56px; font-size: 20px }
+.mi-capa-rodape { font-size: 12px; opacity: 1 }
+
+/* O frasco e os quatro ingredientes ficam próximos para facilitar o arraste. */
+.mi-jogo {
+  display: grid;
+  grid-template-areas: "abas" "mistura" "ingredientes" "receitas";
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 68px var(--margem) max(24px, env(safe-area-inset-bottom));
+}
+.mi-painel {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  padding: 12px;
+  border-width: 2px;
+  border-color: var(--btn-borda);
+}
+.mi-titulo, .mi-dica, .mi-grade-ing, .mi-lista { position: static }
+.mi-titulo { white-space: normal; line-height: 1.4; gap: 6px }
+.mi-dica { margin-top: 5px; white-space: normal; line-height: 1.4 }
+.mi-mistura {
+  grid-area: mistura;
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
+  border-color: var(--contorno);
+  padding-bottom: 16px;
+}
+.mi-centro-h, .mi-centro-sub, .mi-misturar, .mi-esvaziar { position: static; transform: none }
+.mi-centro-h { font-size: 16px; line-height: 1.35; text-wrap: balance }
+.mi-centro-sub { flex-wrap: wrap; gap: 4px 8px; min-height: 40px; line-height: 1.45; font-size: 13px }
+.mi-frasco {
+  position: relative;
+  inset: auto;
+  transform: none;
+  isolation: isolate;
+  grid-area: 1 / 1 / 4;
+  justify-self: center;
+  width: min(100%, 108px);
+}
+.mi-frasco > svg { width: 100%; height: auto; display: block }
+.mi-misturar { grid-area: 3 / 2; width: 100%; height: 46px; gap: 4px; font-size: 14px; letter-spacing: 0 }
+.mi-misturar:active:not(:disabled) { transform: translateY(3px) }
+.mi-esvaziar { height: 44px }
+.mi-ingredientes { grid-area: ingredientes }
+.mi-grade-ing {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  margin-top: 10px;
+  gap: 8px;
+}
+.mi-ing {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  grid-template-rows: 1fr 1fr auto;
+  align-items: center;
+  justify-items: center;
+  padding: 8px;
+}
+.mi-garrafa { grid-area: 1 / 1 / 3; width: 46px }
+.mi-garrafa > svg { display: block; width: 100%; height: auto }
+.mi-ing-nome, .mi-ing-sub { margin: 0; text-align: center }
+.mi-ing-nome { font-size: 13px; align-self: end }
+.mi-ing-sub { align-self: start; margin-top: 4px }
+.mi-qtd { top: 0; right: 0; height: 20px; border-radius: 0 11px 0 9px; color: var(--texto); border-left: 3px solid; background: var(--superficie-2) }
+.mi-botoes { grid-column: 1 / -1; width: 100%; margin-top: 8px; container-type: inline-size }
+.mi-botoes .mi-add, .mi-botoes .mi-rem { height: 44px; padding: 0; gap: 3px }
+.mi-botoes .mi-add { flex: 1 }
+.mi-botoes .mi-rem { width: 44px }
+/* Quando o texto ficaria espremido, os dois sinais dividem a linha. */
+@container (max-width: 138px) {
+  .mi-botoes.com-rem .mi-add { font-size: 0; gap: 0 }
+  .mi-botoes.com-rem .mi-rem { flex: 1 }
+}
+.mi-receitas { grid-area: receitas }
+.mi-lista { display: grid; width: 100%; margin-top: 12px }
+.mi-lista .mi-item { min-height: 60px; height: auto; padding: 6px; gap: 6px }
+.mi-lista .mi-olho { width: 44px; height: 44px }
+.mi-lista .mi-preparar { height: 44px; padding: 0 7px }
+.mi-lista .mi-item-nome { font-size: 13px; white-space: normal; overflow-wrap: anywhere }
+.mi-lista .mi-receita { flex-wrap: wrap; gap: 5px; font-size: 12px }
+.mi-catalogo {
+  position: static;
+  grid-area: mistura;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+.mi-carta { padding: 14px 6px; gap: 10px; border-width: 2px; min-width: 0 }
+.mi-carta > svg { width: 100%; height: clamp(108px, 32vw, 165px) }
+.mi-interroga { top: calc(50% - 48px) }
+.mi-carta-nome { position: static; font-size: 14px; min-height: 32px; display: grid; place-items: center }
+
+/* A janela ocupa a área visível mesmo quando a lista já rolou. */
+.mi-modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  padding: 10px;
+}
+.mi-modal, .mi-modal.pequeno, .mi-modal.mi-tut {
+  max-height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  border-width: 2px;
+  gap: 16px;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+.mi-modal-corpo { flex: auto }
+.mi-modal h2 { font-size: 24px; overflow-wrap: anywhere }
+.mi-modal-arte { width: 32%; justify-content: flex-start }
+.mi-halo { padding: 0 }
+.mi-modal .mi-pocao-viva { zoom: .7 }
+.mi-acoes { flex-wrap: wrap; gap: 10px }
+.mi-acoes .mi-btn { flex: 1 1 auto; padding: 0 12px }
+.mi-tut-topo { gap: 18px; flex: none }
+.mi-tut-cena { zoom: .72 }
+.mi-tut-topo { overscroll-behavior: contain }
+.mi-tut-texto h2 { font-size: 21px }
+.mi-tut-nav { gap: 10px }
+.mi-tut-nav .mi-btn { min-width: 0; padding: 0 5px; font-size: 14px }
+.mi-fechar { right: 10px; top: 10px; width: 44px; height: 44px; z-index: 1 }
+.mi-trans { overflow: clip; z-index: 41 }
+
+@media (max-width: 699px) {
+  .mi-modal { flex-direction: column; max-width: 480px }
+  .mi-mistura { grid-template-columns: 32% 1fr 44px; column-gap: 8px }
+  .mi-centro-h, .mi-centro-sub { grid-column: 2 / -1 }
+  .mi-esvaziar { grid-area: 3 / 3; justify-content: center; padding: 0 }
+  .mi-esvaziar span { display: none }
+  .mi-mistura:not(:has(.mi-esvaziar)) .mi-misturar { grid-column: 2 / -1 }
+  .mi-mistura:has(.mi-esvaziar) .mi-misturar svg { display: none }
+  .mi-modal-arte { width: 100%; gap: 10px }
+  .mi-modal .mi-pocao-viva, .mi-modal .mi-halo > svg { zoom: .48 }
+  .mi-modal.mi-tut { overflow: hidden }
+  .mi-tut-topo { flex: auto; overflow-y: auto; flex-direction: column; align-items: center }
+  .mi-tut-texto { flex: none; width: 100%; padding: 0 }
+  .mi-tut-texto h2 { padding: 0 }
+  .mi-tut-linha { margin: 10px 0 }
+}
+@media (max-width: 374px) {
+  .mi-topo-btn { font-size: 12px; padding: 0 6px; gap: 4px }
+  .mi-painel { padding: 10px 8px 14px }
+  .mi-ing { padding: 9px 4px 6px }
+  .mi-garrafa { width: 40px }
+  .mi-mistura:has(.mi-esvaziar) .mi-misturar span { display: none }
+  .mi-ing-nome { font-size: 12px }
+  .mi-ing-sub { font-size: 10px }
+  .mi-tut-cena { zoom: .63 }
+  .mi-tut-nav { gap: 4px }
+  .mi-tut-nav .mi-btn { font-size: 12px }
+  .mi-lista .mi-item-ico { display: none }
+}
+@media (min-width: 700px) {
+  .mi-jogo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "abas abas" "ingredientes mistura" "receitas receitas";
+  }
+  .mi-abas { width: 340px; justify-self: center }
+  .mi-mistura { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; justify-items: center }
+  .mi-frasco { grid-area: 3 / 1; width: 124px }
+  .mi-misturar { grid-area: 4 / 1; max-width: 250px }
+  .mi-esvaziar { position: absolute; right: 8px; top: 82px; padding: 0 5px }
+  .mi-grade-ing { grid-auto-rows: 140px }
+  .mi-lista { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .mi-catalogo { grid-area: 2 / 1 / 3 / 3; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+}
+@media (min-width: 800px) {
+  .mi-jogo { padding-top: 12px }
+  .mi-tema, .mi-som, .mi-topo-btn { top: 20px }
+  .mi-tut-cena { zoom: .9 }
+}
+@media (min-width: 600px) and (max-height: 540px) {
+  .mi-capa { padding-top: 64px; gap: 12px }
+  .mi-capa-titulo { font-size: 36px }
+  .mi-capa-sub { font-size: 14px; max-width: 100% }
+  .mi-capa-arte { grid-template: repeat(2, 1fr) / 1fr 1fr 2fr 1fr 1fr; height: 36dvh }
+  .mi-capa-pocao { height: 14dvh; margin: 0 !important }
+  .mi-capa-frasco { grid-area: 1 / 3 / 3; height: 100% }
+  .mi-capa-comecar { height: 48px }
+}

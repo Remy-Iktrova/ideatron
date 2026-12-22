@@ -67,6 +67,9 @@ export const CSS = `
 .mi-topo-btn{position:absolute;right:57px;top:54px;height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--btn-borda);background:var(--superficie-2);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;transition:border-color .15s}
 .mi-topo-btn:hover{border-color:var(--btn-borda-hover)}
 .mi-painel{position:absolute;top:159px;height:560px;background:var(--painel);border:3px solid var(--contorno);border-radius:18px}
+.mi-ingredientes{left:57px;width:345px}
+.mi-mistura{left:438px;width:468px}
+.mi-receitas{left:942px;width:345px}
 .mi-titulo{position:absolute;left:20px;top:24px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:-.1px;white-space:nowrap}
 .mi-dica{position:absolute;left:20px;right:12px;top:51px;font-size:12px;color:var(--texto-2);white-space:nowrap;transition:opacity .16s ease-out}
 .mi-dica.sumida{opacity:0}
@@ -98,6 +101,7 @@ export const CSS = `
 .mi-item{height:50px;border:2px solid var(--card-borda);border-radius:10px;background:var(--superficie);display:flex;align-items:center;gap:9px;padding:0 9px}
 .mi-item-ico{width:30px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
 .mi-item-ico.oculto{opacity:.28}
+.mi-item-ico.oculto + .mi-item-txt .mi-item-nome{color:var(--texto-3)}
 .mi-item-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .mi-item-nome{font-size:12px;letter-spacing:-.2px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mi-receita{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;color:var(--texto-3);white-space:nowrap}
