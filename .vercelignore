@@ -1,0 +1,8 @@
+/ferramentas
+/promocional
+/referencias
+/sons
+/dist
+/node_modules
+/*.md
+.env*
