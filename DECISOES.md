@@ -180,6 +180,7 @@ Feito depois de uma revisão de código e de segurança pedida pelo usuário:
 - **Cabeçalhos de segurança:** `vercel.json` manda CSP (só recursos do próprio site; estilos inline e imagens `data:` liberados, porque a arte usa), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` e `Cross-Origin-Opener-Policy`. **Não** bloqueia o site de ser embutido em outra página (sem `frame-ancestors`), para dar para colocar o jogo num portfólio. O `vite preview` usa os mesmos cabeçalhos, para testar antes de publicar.
 - **`.env.local` apagado:** só tinha o token temporário da Vercel CLI, que o jogo não usa. `.gitignore` e `.vercelignore` continuam ignorando `.env*`.
 - **README** reescrito em português.
+- **Ícone da aba:** `public/favicon.svg` é o frasco da capa com duas doses de cada ingrediente (antes era o logo do Vite). Conferido em 16, 32, 64 e 128 px, em fundo claro e escuro.
 
 ## Nome do jogo
 
