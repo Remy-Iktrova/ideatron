@@ -61,7 +61,7 @@ npx vercel deploy --prod
 
 A Vercel instala as dependências e roda `npm run build`. Os cabeçalhos de segurança (CSP etc.) ficam em `vercel.json`.
 
-Se a Vercel recusar com "The commit author doesn't have access to this team", é porque o autor do último commit (a conta do GitHub) não está ligado à conta da Vercel. Para resolver de vez, conecte o GitHub em *Vercel → Account Settings → Authentication*. Enquanto isso, dá para publicar a partir de uma cópia da pasta sem a `.git`.
+Se a Vercel recusar com "The commit author doesn't have access to this team", o autor do commit (a conta do GitHub) não está ligado à conta da Vercel: conecte o GitHub em *Vercel → Account Settings → Authentication*.
 
 ## Créditos
 
