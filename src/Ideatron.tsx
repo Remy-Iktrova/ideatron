@@ -813,15 +813,17 @@ export default function Ideatron({ mudarIdioma }: { mudarIdioma: (idioma: Idioma
                   <IconePergaminho /> {t.contagem(descobertos.length, METODOS.length)}
                 </div>
                 <ul className="mi-lista">
-                  {METODOS.map((mt) => {
+                  {METODOS.map((mt, indice) => {
+                    const descoberta = descobertos.includes(mt.id);
+                    const nome = descoberta ? t.metodo(mt.id).nome : t.pocaoOculta(indice + 1);
                     const visivel = !!visiveis[mt.id];
                     return (
                       <li className="mi-item" key={mt.id}>
-                        <span className={`mi-item-ico${descobertos.includes(mt.id) ? '' : ' oculto'}`}>
+                        <span className={`mi-item-ico${descoberta ? '' : ' oculto'}`}>
                           <Pocao id={mt.id} w={30} h={36} />
                         </span>
                         <div className="mi-item-txt">
-                          <span className="mi-item-nome">{t.metodo(mt.id).nome}</span>
+                          <span className="mi-item-nome">{nome}</span>
                           {visivel && (
                             <span className="mi-receita">
                               {mt.receita.map(([i, n]) => (
@@ -839,7 +841,7 @@ export default function Ideatron({ mudarIdioma }: { mudarIdioma: (idioma: Idioma
                             tocar('clique');
                             setVisiveis((o) => ({ ...o, [mt.id]: !visivel }));
                           }}
-                          aria-label={t.revelar(visivel, t.metodo(mt.id).nome)}
+                          aria-label={t.revelar(visivel, nome)}
                           aria-pressed={visivel}
                         >
                           <IconeOlho fechado={!visivel} />
@@ -847,7 +849,7 @@ export default function Ideatron({ mudarIdioma }: { mudarIdioma: (idioma: Idioma
                         {visivel && (
                           <button
                             className="mi-preparar"
-                            aria-label={`${t.preparar} ${t.metodo(mt.id).nome}`}
+                            aria-label={`${t.preparar} ${nome}`}
                             onClick={() => {
                               tocar('clique');
                               preparar(mt);

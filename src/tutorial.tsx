@@ -95,7 +95,7 @@ function CenaReceitas() {
           <Pocao id={m.id} w={30} h={36} />
         </span>
         <div className="mi-item-txt">
-          <span className="mi-item-nome">{m.nome}</span>
+          <span className="mi-item-nome">{t.pocaoOculta(1)}</span>
           <span className="mi-c4-linha">
             <span className="mi-c4-escondida">{t.oculta}</span>
             <span className="mi-receita mi-c4-receita">
@@ -220,11 +220,11 @@ function paginasTutorial(en: boolean): PaginaTutorial[] {
       dur: 5.2,
       cena: <CenaReceitas />,
       texto: en ? (
-        <p>Recipes start out hidden. Tap the <b>eye</b> to see the ingredients for a method. Choose <b>prepare</b> to fill the flask automatically. Potions you haven’t discovered yet appear dimmed.</p>
+        <p>Tap the <b>eye</b> to see the ingredients and doses. Choose <b>prepare</b> to fill the flask automatically. Mix the potion to reveal the name of the method.</p>
       ) : (
         <p>
-          A lista de receitas começa escondida. Clique no <b>olho</b> para ver do que cada método precisa, ou em <b>preparar</b> para o frasco se encher
-          sozinho com a receita. O ícone de um método que você ainda não descobriu fica apagado na lista.
+          Toque no <b>olho</b> para ver os ingredientes e as doses. Use <b>preparar</b> para encher o frasco automaticamente.
+          Misture a poção para descobrir o nome do método.
         </p>
       ),
     },

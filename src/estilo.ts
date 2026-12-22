@@ -101,6 +101,7 @@ export const CSS = `
 .mi-item{height:50px;border:2px solid var(--card-borda);border-radius:10px;background:var(--superficie);display:flex;align-items:center;gap:9px;padding:0 9px}
 .mi-item-ico{width:30px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
 .mi-item-ico.oculto{opacity:.28}
+.mi-item-ico.oculto + .mi-item-txt .mi-item-nome{color:var(--texto-3)}
 .mi-item-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .mi-item-nome{font-size:12px;letter-spacing:-.2px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mi-receita{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;color:var(--texto-3);white-space:nowrap}
