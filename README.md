@@ -47,7 +47,7 @@ src/
   sons.ts           lista dos sons (gerado por ferramentas/gerar_sons.py)
 tests/              testes (npm test)
 ferramentas/        scripts Python que geram a arte e a lista de sons
-referencias/        imagens originais da equipe (só no computador da equipe, fora do repositório)
+referencias/        imagens originais da equipe (arquivos locais, não versionados)
 public/             sons, trilha e fonte servidos pelo site
 ```
 
