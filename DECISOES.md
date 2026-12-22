@@ -169,6 +169,24 @@ O usuário quer que a arte fique **igual** às imagens da equipe, e reclamou de 
 - **Fica de fora do envio:** `.vercelignore` exclui `ferramentas/`, `promocional/`, `referencias/`, `sons/` (os usados vão copiados em `public/sons/`), `dist/`, `node_modules/`, `.env*` e os `.md`.
 - **Conferido no ar:** capa, tutorial ("bem-vindo ao Ideatron"), arquivo da trilha (200, 4,9 MB), sons e adição de doses, sem erros no console.
 
+## Versão em pé (celular e tablet), 22/12/2026
+
+Pedido do usuário: a poção principal no centro, os ingredientes embaixo dela numa versão compacta e a lista de receitas em cima, também compacta.
+
+- **Quando entra:** sempre que a tela é mais alta que larga (largura / altura abaixo de 0,85, constante `RETRATO_ABAIXO` em `Ideatron.tsx`). Celular e tablet em pé usam o palco em pé. Tablet deitado e computador continuam com o palco de 1344 × 756, sem nenhuma mudança.
+- **Palco em pé:** 430 × 880 unidades, escalado como o deitado. Em celular ele ocupa quase a tela toda (escala ~0,87 num celular de 375 px), então os textos ficam em tamanho legível.
+- **De cima para baixo:**
+  - barra: tema, som, abas e um botão "?" para o tutorial (no catálogo, o "?" vira o botão de reiniciar);
+  - **receitas compactas:** grade 4 × 2 com as poções (a silhueta até ser descoberta). Tocar numa mostra, na linha de baixo, a receita dela e o botão "preparar";
+  - **frasco principal** no centro, um pouco menor (altura 246, `ALTURA_FRASCO_RETRATO`), com "esvaziar" e "misturar poção!";
+  - **ingredientes compactos:** os 4 numa linha, com as garrafinhas no tamanho normal, nome e botões + e − (só ícone; o nome acessível continua "adicionar rapidez" etc.). Arrastar até o frasco funciona com o dedo.
+- **Catálogo:** 2 colunas × 4 linhas, sem rolagem.
+- **Janelas:** em coluna (arte em cima, texto embaixo), largura 404. O tutorial põe o texto em cima e a cena embaixo (a cena encolhe um pouco com `zoom`), com altura mínima fixa para a janela não pular entre as páginas. Com uma janela aberta, os botões de tema e som ficam embaixo do escurecido.
+- **Capa:** título, frasco e "começar" no centro; quatro poções dos lados do frasco e quatro numa fileira embaixo do botão.
+- **Cenário do fundo:** fica de fora em pé (a arte foi desenhada para a tela deitada); aparece só a cor de fundo.
+- **Celular deitado:** mostra "vire o celular em pé para jogar" (tela de toque com altura até 500 px), porque o palco deitado ficaria pequeno demais para ler.
+- **Testado** no navegador: celular 375 × 812 (capa, tutorial nas 5 páginas, receita → preparar → misturar → transformação → janela do método → catálogo, arrastar até o frasco), tablet 768 × 1024 no modo claro, e computador 1280 × 800 sem mudanças. O aviso de celular deitado depende de tela de toque e não deu para simular.
+
 ## Qualidade e segurança (22/12/2026)
 
 Feito depois de uma revisão de código e de segurança pedida pelo usuário:

@@ -267,4 +267,87 @@ export const CSS = `
 @keyframes mi-agitar{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 @keyframes mi-subir{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mi-root *{animation:none!important;transition:none!important}}
+
+.mi-p-ing{left:57px;width:345px}
+.mi-p-frasco{left:438px;width:468px}
+.mi-p-rec{left:942px;width:345px}
+.mi-root button,.mi-garrafa{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mi-garrafa{touch-action:none}
+.mi-girar{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){.mi-girar{position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:var(--fundo);color:var(--texto);font-size:16px;font-weight:700;text-align:center}}
+
+/* ---------- em pé (celular e tablet): palco de 430 × 880, receitas em cima, frasco no centro, ingredientes embaixo */
+.mi-root.retrato .mi-stage{width:430px;height:880px}
+.mi-root.retrato .mi-tema{left:12px;top:12px}
+.mi-root.retrato .mi-som{left:96px;top:12px}
+.mi-root.retrato .mi-abas{left:146px;top:10px;width:224px;height:44px;padding:4px;gap:4px;border-radius:13px}
+.mi-root.retrato .mi-aba{font-size:13.5px;gap:6px;border-radius:9px}
+.mi-root.retrato .mi-aba svg{width:18px;height:18px}
+.mi-root.retrato .mi-topo-btn{right:12px;top:12px;width:40px;height:40px;padding:0;justify-content:center;font-size:0;gap:0}
+.mi-root.retrato .mi-painel{left:12px;width:406px;border-width:2.5px;border-radius:16px}
+.mi-root.retrato .mi-p-rec{top:64px;height:214px}
+.mi-root.retrato .mi-p-frasco{top:286px;height:368px}
+.mi-root.retrato .mi-p-ing{top:662px;height:206px}
+.mi-root.retrato .mi-titulo{left:14px;top:12px;font-size:13px;gap:8px}
+.mi-root.retrato .mi-titulo svg{width:18px;height:18px}
+.mi-rec-grade{position:absolute;left:10px;right:10px;top:40px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:64px;gap:6px}
+.mi-rec-item{border:2px solid var(--card-borda);border-radius:10px;background:var(--superficie);color:var(--texto);font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 4px;transition:border-color .15s,background .15s}
+.mi-rec-item.ativa{border-color:${TEAL};background:var(--selo-fundo)}
+.mi-rec-item .mi-item-ico{width:26px;height:31px}
+.mi-rec-nome{font-size:9.5px;font-weight:700;line-height:1.15;letter-spacing:-.2px;text-align:center}
+.mi-rec-detalhe{position:absolute;left:12px;right:12px;top:180px;height:26px;display:flex;align-items:center;gap:10px}
+.mi-rec-detalhe .mi-item-nome{flex:none;font-size:12px}
+.mi-rec-detalhe .mi-receita{font-size:12px;gap:8px}
+.mi-rec-detalhe .mi-preparar{margin-left:auto;height:26px}
+.mi-rec-vazio{width:100%;font-size:11px;color:var(--texto-2);text-align:center}
+@media (hover:hover){.mi-rec-item:not(.ativa):hover{border-color:var(--btn-borda-hover)}}
+.mi-root.retrato .mi-centro-h{top:12px;font-size:18px}
+.mi-root.retrato .mi-centro-sub{top:38px;left:14px;right:14px;font-size:11px}
+.mi-root.retrato .mi-frasco{top:60px}
+.mi-root.retrato .mi-esvaziar{right:10px;top:56px;height:28px}
+.mi-root.retrato .mi-misturar{bottom:12px;width:230px;height:44px}
+.mi-root.retrato .mi-dica{left:auto;right:14px;top:14px;font-size:10px}
+.mi-root.retrato .mi-grade-ing{left:10px;right:10px;top:36px;grid-template-columns:repeat(4,1fr);grid-auto-rows:162px;gap:6px}
+.mi-root.retrato .mi-ing{padding-top:8px;border-radius:12px}
+.mi-root.retrato .mi-ing-nome{margin-top:4px;font-size:12.5px}
+.mi-root.retrato .mi-ing-sub{display:none}
+.mi-root.retrato .mi-qtd{top:5px;right:5px;min-width:24px;height:19px;padding:0 5px;font-size:11px}
+.mi-root.retrato .mi-botoes{margin-top:6px;gap:4px}
+.mi-root.retrato .mi-add,.mi-root.retrato .mi-botoes.com-rem .mi-add{width:42px;height:30px;padding:0;gap:0;font-size:0}
+.mi-root.retrato .mi-rem{width:30px;height:30px}
+.mi-root.retrato .mi-catalogo{left:12px;top:64px;grid-template-columns:repeat(2,199px);grid-auto-rows:195px;gap:8px}
+.mi-root.retrato .mi-carta{padding-top:8px;border-width:2.5px}
+.mi-root.retrato .mi-carta>svg{width:140px;height:137px}
+.mi-root.retrato .mi-carta-nome{bottom:14px;font-size:14px}
+.mi-root.retrato .mi-interroga{top:52px;font-size:38px}
+.mi-root.retrato .mi-modal{width:404px;min-height:0;max-height:850px;overflow:auto;flex-direction:column;gap:14px;padding:22px 20px;border-radius:20px}
+.mi-root.retrato .mi-modal-arte{width:auto}
+.mi-root.retrato .mi-modal-pocao .mi-pocao-viva{width:116px!important;height:160px!important}
+.mi-root.retrato .mi-modal-pocao svg{width:116px;height:160px}
+.mi-root.retrato .mi-halo{padding:6px 18px}
+/* com uma janela aberta, tema e som ficam embaixo do escurecido (em pé eles cairiam em cima da janela) */
+.mi-root.retrato:has(.mi-modal-fundo) :is(.mi-tema,.mi-som){z-index:auto}
+.mi-root.retrato .mi-halo>svg{width:auto;height:170px}
+.mi-root.retrato .mi-modal-corpo{width:100%}
+.mi-root.retrato .mi-modal h2{font-size:24px}
+.mi-root.retrato .mi-modal p{margin-bottom:12px;font-size:13px;line-height:1.55}
+.mi-root.retrato .mi-modal ol{font-size:12.5px}
+.mi-root.retrato .mi-acoes{flex-wrap:wrap;gap:8px}
+.mi-root.retrato .mi-btn{height:42px;padding:0 16px;font-size:14px}
+.mi-root.retrato .mi-fechar{top:16px;right:16px;width:36px;height:36px}
+.mi-root.retrato .mi-modal.pequeno{width:380px;padding:24px 22px}
+.mi-root.retrato .mi-modal.mi-tut{min-height:620px;padding:22px 18px 18px;gap:16px}
+.mi-root.retrato .mi-tut-topo{flex-direction:column-reverse;align-items:center;gap:14px}
+.mi-root.retrato .mi-tut-cena{zoom:.93}
+.mi-root.retrato .mi-tut-texto{width:100%;padding-top:0}
+.mi-root.retrato .mi-tut-texto h2{padding-right:44px;font-size:21px}
+.mi-root.retrato .mi-tut-lista{font-size:13px;line-height:1.6}
+.mi-root.retrato .mi-tut-nav{gap:14px}
+.mi-root.retrato .mi-tut-nav .mi-btn{width:120px}
+.mi-root.retrato .mi-capa-titulo{top:70px;font-size:52px}
+.mi-root.retrato .mi-capa-sub{top:142px;left:36px;right:36px;font-size:15px;line-height:1.45}
+.mi-root.retrato .mi-capa-brilho{left:15px;top:178px;width:400px;height:400px}
+.mi-root.retrato .mi-capa-frasco{left:125px;top:222px}
+.mi-root.retrato .mi-capa-comecar{left:85px;top:560px;width:260px;height:56px}
+.mi-root.retrato .mi-capa-rodape{bottom:22px;font-size:12px}
 `;

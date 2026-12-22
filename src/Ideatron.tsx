@@ -21,6 +21,14 @@ import { JanelaTutorial } from './tutorial';
 /** painel de diagnóstico de som (?som no endereço): só no modo de desenvolvimento, fica fora do site publicado */
 const DIAGNOSTICO = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('som');
 
+/** palco deitado (computador, tablet deitado) e em pé (celular, tablet em pé), em unidades de desenho */
+const PALCO = { w: 1344, h: 756 };
+const PALCO_RETRATO = { w: 430, h: 880 };
+/** abaixo desta proporção (largura / altura) a tela usa o palco em pé */
+const RETRATO_ABAIXO = 0.85;
+/** frasco principal um pouco menor em pé, para caber entre as receitas e os ingredientes */
+const ALTURA_FRASCO_RETRATO = 246;
+
 /* ------------------------------------------------------------ componente */
 
 type Fase = 'livre' | 'preparando' | 'misturando' | 'sucesso';
@@ -34,12 +42,18 @@ export default function Ideatron() {
 
   const raiz = useRef<HTMLDivElement>(null);
   const [escala, setEscala] = useState(1);
+  // tela mais alta que larga (celular ou tablet em pé): palco em pé, com as receitas em cima e os ingredientes embaixo
+  const [retrato, setRetrato] = useState(false);
   useLayoutEffect(() => {
     const el = raiz.current;
     if (!el) return;
     const medir = () => {
       const r = el.getBoundingClientRect();
-      if (r.width && r.height) setEscala(Math.min(r.width / 1344, r.height / 756));
+      if (!r.width || !r.height) return;
+      const emPe = r.width / r.height < RETRATO_ABAIXO;
+      const p = emPe ? PALCO_RETRATO : PALCO;
+      setRetrato(emPe);
+      setEscala(Math.min(r.width / p.w, r.height / p.h));
     };
     medir();
     const ro = new ResizeObserver(medir);
@@ -53,6 +67,8 @@ export default function Ideatron() {
   const novaDose = (ing: Ing): Dose => ({ id: proximaDose.current++, ing });
   const controleFrasco = useRef<ControleFrasco | null>(null);
   const [visiveis, setVisiveis] = useState<Partial<Record<MetodoId, boolean>>>({});
+  // em pé, as receitas viram uma grade de poções: tocar numa mostra a receita dela embaixo
+  const [escolhida, setEscolhida] = useState<MetodoId | null>(null);
   const [descobertos, setDescobertos] = useState<MetodoId[]>(lerSave);
   const [claro, setClaro] = useState(lerTema);
   useEffect(() => gravarTema(claro), [claro]);
@@ -179,10 +195,10 @@ export default function Ideatron() {
   };
   const arr = useRef<Arrasto | null>(null);
 
-  /** posição de um ponto da tela nas coordenadas do palco (1344 × 756) */
+  /** posição de um ponto da tela nas coordenadas do palco (1344 × 756 deitado, 430 × 880 em pé) */
   const noPalco = (cx: number, cy: number) => {
     const r = palco.current!.getBoundingClientRect();
-    const s = r.width / 1344;
+    const s = r.width / palco.current!.offsetWidth;
     return { x: (cx - r.left) / s, y: (cy - r.top) / s, s };
   };
   const retPalco = (el: Element) => {
@@ -577,11 +593,15 @@ export default function Ideatron() {
     );
 
   return (
-    <div className={`mi-root${claro ? ' claro' : ''}`} ref={raiz} onPointerDownCapture={ligarAudio} onKeyDownCapture={ligarAudio}>
+    <div className={`mi-root${claro ? ' claro' : ''}${retrato ? ' retrato' : ''}`} ref={raiz} onPointerDownCapture={ligarAudio} onKeyDownCapture={ligarAudio}>
       <style>{CSS}</style>
+      <div className="mi-girar" aria-hidden>
+        <IconeGarrafinha s={34} />
+        <span>vire o celular em pé para jogar</span>
+      </div>
       {DIAGNOSTICO && <DiagnosticoSom />}
       <div className="mi-stage" ref={palco} style={{ transform: `translate(-50%, -50%) scale(${escala})` }}>
-        <Fundo claro={claro} />
+        {!retrato && <Fundo claro={claro} />}
 
         <button
           className="mi-tema"
@@ -650,7 +670,7 @@ export default function Ideatron() {
         {aba === 'mistura' ? (
           <>
             {/* ingredientes */}
-            <section className="mi-painel" style={{ left: 57, width: 345 }} aria-label="ingredientes">
+            <section className="mi-painel mi-p-ing" aria-label="ingredientes">
               <div className="mi-titulo">
                 <IconeGarrafinha /> ingredientes
               </div>
@@ -688,7 +708,7 @@ export default function Ideatron() {
                             <IconeMenos />
                           </button>
                         )}
-                        <button className="mi-add" onClick={() => adicionar(ing.id)} disabled={ocupado || cheio}>
+                        <button className="mi-add" onClick={() => adicionar(ing.id)} disabled={ocupado || cheio} aria-label={`adicionar ${ing.nome}`}>
                           <IconeMais /> adicionar
                         </button>
                       </div>
@@ -699,7 +719,7 @@ export default function Ideatron() {
             </section>
 
             {/* frasco */}
-            <section className="mi-painel" style={{ left: 438, width: 468 }} aria-label="frasco de mistura">
+            <section className="mi-painel mi-p-frasco" aria-label="frasco de mistura">
               <div className="mi-centro-h">monte seu método de ideação</div>
               <div className={`mi-centro-sub${aviso ? ' erro' : ''}`} aria-live="polite">
                 {subtitulo}
@@ -716,6 +736,7 @@ export default function Ideatron() {
                 />
                 <FrascoPrincipal
                   doses={doses}
+                  altura={retrato ? ALTURA_FRASCO_RETRATO : undefined}
                   cor={corFinal}
                   borbulhando={fase === 'misturando' || fase === 'sucesso'}
                   reativo
@@ -736,58 +757,112 @@ export default function Ideatron() {
             </section>
 
             {/* receitas */}
-            <section className="mi-painel" style={{ left: 942, width: 345 }} aria-label="receitas">
+            <section className="mi-painel mi-p-rec" aria-label="receitas">
               <div className="mi-titulo">
                 <IconePergaminho /> lista de receita das poções/métodos
               </div>
-              <ul className="mi-lista">
-                {METODOS.map((mt) => {
-                  const visivel = !!visiveis[mt.id];
-                  return (
-                    <li className="mi-item" key={mt.id}>
-                      <span className={`mi-item-ico${descobertos.includes(mt.id) ? '' : ' oculto'}`}>
-                        <Pocao id={mt.id} w={30} h={36} />
-                      </span>
-                      <div className="mi-item-txt">
-                        <span className="mi-item-nome">{mt.nome}</span>
-                        {visivel && (
-                          <span className="mi-receita">
-                            {mt.receita.map(([i, n]) => (
-                              <span key={i}>
-                                <IconeIng ing={i} c={ING[i].cor} s={12} />
-                                {n}
-                              </span>
-                            ))}
+              {retrato ? (
+                <>
+                  <div className="mi-rec-grade">
+                    {METODOS.map((mt) => {
+                      const ativa = escolhida === mt.id;
+                      return (
+                        <button
+                          key={mt.id}
+                          className={`mi-rec-item${ativa ? ' ativa' : ''}`}
+                          aria-pressed={ativa}
+                          aria-label={ativa ? `esconder receita de ${mt.nome}` : `mostrar receita de ${mt.nome}`}
+                          onClick={() => {
+                            tocar('clique');
+                            setEscolhida(ativa ? null : mt.id);
+                          }}
+                        >
+                          <span className={`mi-item-ico${descobertos.includes(mt.id) ? '' : ' oculto'}`}>
+                            <Pocao id={mt.id} w={26} h={31} />
                           </span>
-                        )}
-                      </div>
-                      <button
-                        className="mi-olho"
-                        onClick={() => {
-                          tocar('clique');
-                          setVisiveis((o) => ({ ...o, [mt.id]: !visivel }));
-                        }}
-                        aria-label={visivel ? `esconder receita de ${mt.nome}` : `mostrar receita de ${mt.nome}`}
-                        aria-pressed={visivel}
-                      >
-                        <IconeOlho fechado={!visivel} />
-                      </button>
-                      {visivel && (
+                          <span className="mi-rec-nome">{mt.nome}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="mi-rec-detalhe" aria-live="polite">
+                    {escolhida ? (
+                      <>
+                        <span className="mi-item-nome">{METODO[escolhida].nome}</span>
+                        <span className="mi-receita">
+                          {METODO[escolhida].receita.map(([i, n]) => (
+                            <span key={i}>
+                              <IconeIng ing={i} c={ING[i].cor} s={13} />
+                              {n}
+                            </span>
+                          ))}
+                        </span>
                         <button
                           className="mi-preparar"
                           onClick={() => {
                             tocar('clique');
-                            preparar(mt);
+                            preparar(METODO[escolhida]);
                           }}
                           disabled={ocupado}
                         >
                           preparar
                         </button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+                      </>
+                    ) : (
+                      <span className="mi-rec-vazio">toque numa poção para ver a receita</span>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <ul className="mi-lista">
+                  {METODOS.map((mt) => {
+                    const visivel = !!visiveis[mt.id];
+                    return (
+                      <li className="mi-item" key={mt.id}>
+                        <span className={`mi-item-ico${descobertos.includes(mt.id) ? '' : ' oculto'}`}>
+                          <Pocao id={mt.id} w={30} h={36} />
+                        </span>
+                        <div className="mi-item-txt">
+                          <span className="mi-item-nome">{mt.nome}</span>
+                          {visivel && (
+                            <span className="mi-receita">
+                              {mt.receita.map(([i, n]) => (
+                                <span key={i}>
+                                  <IconeIng ing={i} c={ING[i].cor} s={12} />
+                                  {n}
+                                </span>
+                              ))}
+                            </span>
+                          )}
+                        </div>
+                        <button
+                          className="mi-olho"
+                          onClick={() => {
+                            tocar('clique');
+                            setVisiveis((o) => ({ ...o, [mt.id]: !visivel }));
+                          }}
+                          aria-label={visivel ? `esconder receita de ${mt.nome}` : `mostrar receita de ${mt.nome}`}
+                          aria-pressed={visivel}
+                        >
+                          <IconeOlho fechado={!visivel} />
+                        </button>
+                        {visivel && (
+                          <button
+                            className="mi-preparar"
+                            onClick={() => {
+                              tocar('clique');
+                              preparar(mt);
+                            }}
+                            disabled={ocupado}
+                          >
+                            preparar
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </section>
           </>
         ) : (
@@ -821,7 +896,7 @@ export default function Ideatron() {
           </div>
         )}
 
-        {capa !== 'fechada' && <Capa saindo={capa === 'saindo'} comecar={comecar} />}
+        {capa !== 'fechada' && <Capa saindo={capa === 'saindo'} comecar={comecar} retrato={retrato} />}
 
         {janela && (
           <div className="mi-modal-fundo" onClick={() => fecharJanela()}>

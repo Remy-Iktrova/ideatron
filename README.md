@@ -6,6 +6,8 @@ O jogador mistura quatro ingredientes (**rapidez**, **qualidade**, **quantidade*
 
 **Jogar:** https://ideatron-dipad.vercel.app
 
+Funciona no computador e no celular ou tablet em pé, onde as receitas ficam em cima, o frasco no centro e os ingredientes embaixo.
+
 ## Rodar no computador
 
 Precisa do [Node.js](https://nodejs.org) 22.18 ou mais novo.

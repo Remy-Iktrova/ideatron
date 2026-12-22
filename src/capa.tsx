@@ -26,24 +26,40 @@ const CAPA_POCOES: [MetodoId, number, number][] = [
   ['fiction', 1139, 575],
   ['pior', 949, 640],
 ];
+// em pé (palco de 430 × 880): quatro poções dos lados do frasco e quatro numa fileira embaixo do botão
+const CAPA_POCOES_RETRATO: [MetodoId, number, number][] = [
+  ['crazy8', 60, 300],
+  ['scamper', 370, 300],
+  ['mapas', 60, 448],
+  ['role', 370, 448],
+  ['seis35', 62, 742],
+  ['brainstorming', 164, 742],
+  ['fiction', 266, 742],
+  ['pior', 368, 742],
+];
+const POCAO_CAPA = { w: 104, h: 140 };
+const POCAO_CAPA_RETRATO = { w: 84, h: 113 };
+
 // duas doses de cada ingrediente, em faixas (como uma receita sendo montada)
 const CAPA_DOSES: Dose[] = Array.from({ length: 8 }, (_, k) => ({ id: k, ing: INGREDIENTES[Math.floor(k / 2)].id }));
 
-export function Capa({ saindo, comecar }: { saindo: boolean; comecar: () => void }) {
+export function Capa({ saindo, comecar, retrato = false }: { saindo: boolean; comecar: () => void; retrato?: boolean }) {
+  const pocoes = retrato ? CAPA_POCOES_RETRATO : CAPA_POCOES;
+  const t = retrato ? POCAO_CAPA_RETRATO : POCAO_CAPA;
   return (
     <div className={`mi-capa${saindo ? ' saindo' : ''}`} role="dialog" aria-label="Ideatron">
       <div className="mi-capa-brilho" />
       <h1 className="mi-capa-titulo">Ideatron</h1>
       <p className="mi-capa-sub">misture ingredientes e descubra os métodos de ideação do Design Thinking</p>
-      {CAPA_POCOES.map(([id, x, y], k) => (
-        <div key={id} className="mi-capa-pocao" style={{ left: x - 52, top: y - 70, animationDelay: `${0.25 + k * 0.06}s` }}>
+      {pocoes.map(([id, x, y], k) => (
+        <div key={id} className="mi-capa-pocao" style={{ left: x - t.w / 2, top: y - t.h / 2, width: t.w, height: t.h, animationDelay: `${0.25 + k * 0.06}s` }}>
           <div className="mi-capa-flutua" style={{ animationDelay: `${-k * 0.55}s` }} onMouseEnter={balancarPocao}>
-            <Pocao id={id} w={104} h={140} viva />
+            <Pocao id={id} w={t.w} h={t.h} viva />
           </div>
         </div>
       ))}
       <div className="mi-capa-frasco">
-        <FrascoPrincipal doses={CAPA_DOSES} altura={300} borbulhando />
+        <FrascoPrincipal doses={CAPA_DOSES} altura={retrato ? 290 : 300} borbulhando />
       </div>
       <button className="mi-capa-comecar" onClick={comecar} autoFocus>
         <IconeBrilho /> começar
