@@ -29,3 +29,7 @@ dist-ssr
 # Python e saídas de inspeção dos scripts
 __pycache__/
 ferramentas/saida/
+
+# Arte original da equipe e material promocional: ficam só no computador, fora do repositório público
+/referencias/
+/promocional/

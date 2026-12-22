@@ -45,7 +45,7 @@ src/
   sons.ts           lista dos sons (gerado por ferramentas/gerar_sons.py)
 tests/              testes (npm test)
 ferramentas/        scripts Python que geram a arte e a lista de sons
-referencias/        imagens originais da equipe
+referencias/        imagens originais da equipe (só no computador da equipe, fora do repositório)
 public/             sons, trilha e fonte servidos pelo site
 ```
 
@@ -65,7 +65,7 @@ Se a Vercel recusar com "The commit author doesn't have access to this team", o 
 
 ## Créditos
 
-- **Arte das poções, frascos e cenário:** equipe do projeto, vetorizada a partir das imagens em `referencias/`.
+- **Arte das poções, frascos e cenário:** equipe do projeto, vetorizada a partir das imagens originais (que não vão no repositório).
 - **Efeitos sonoros:** Kenney (Interface Sounds e Impact Sounds), rubberduck e BMacZero (Brian MacIntosh), todos CC0. Detalhes em [sons/CREDITOS.md](sons/CREDITOS.md).
 - **Trilha:** "Magic Puzzle In-Game 1", de MintoDog, CC0.
 - **Fonte:** [Comfortaa](https://github.com/alexeiva/comfortaa), SIL Open Font License 1.1 (ver `public/fontes/OFL.txt`).
