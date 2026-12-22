@@ -2,14 +2,38 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1c2028" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ideatron: um minijogo sobre a etapa de ideação do Design Thinking. Misture ingredientes e descubra os métodos de ideação." />
     <link rel="preload" href="/fontes/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>Ideatron</title>
+    <style>
+      body { margin: 0; background: #1c2028; color: white }
+      .inicio { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center;
+        gap: 16px; font: 600 1rem system-ui, sans-serif; text-align: center }
+      .inicio strong { font-size: 2rem }
+      .inicio span { color: #c9cdd6 }
+      .inicio a { color: #7fe6db; padding: 12px; animation: espera 12s step-end backwards }
+      @keyframes espera { from { visibility: hidden } }
+      @media (prefers-reduced-motion: no-preference) {
+        .inicio img { animation: flutuar 1.2s ease-in-out infinite alternate }
+        @keyframes flutuar { to { transform: translateY(-10px) rotate(6deg) } }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="inicio" role="status">
+        <img src="/favicon.svg" alt="" width="88" height="88" />
+        <strong>Ideatron</strong>
+        <span>Preparando o laboratório…</span>
+        <a href="">Tentar novamente</a>
+        <noscript>Ative o JavaScript para jogar.</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -35,15 +35,17 @@ export function Capa({ saindo, comecar }: { saindo: boolean; comecar: () => void
       <div className="mi-capa-brilho" />
       <h1 className="mi-capa-titulo">Ideatron</h1>
       <p className="mi-capa-sub">misture ingredientes e descubra os métodos de ideação do Design Thinking</p>
-      {CAPA_POCOES.map(([id, x, y], k) => (
-        <div key={id} className="mi-capa-pocao" style={{ left: x - 52, top: y - 70, animationDelay: `${0.25 + k * 0.06}s` }}>
-          <div className="mi-capa-flutua" style={{ animationDelay: `${-k * 0.55}s` }} onMouseEnter={balancarPocao}>
-            <Pocao id={id} w={104} h={140} viva />
+      <div className="mi-capa-arte">
+        {CAPA_POCOES.map(([id, x, y], k) => (
+          <div key={id} className="mi-capa-pocao" style={{ left: x - 52, top: y - 70, animationDelay: `${0.25 + k * 0.06}s` }}>
+            <div className="mi-capa-flutua" style={{ animationDelay: `${-k * 0.55}s` }} onMouseEnter={balancarPocao}>
+              <Pocao id={id} w={104} h={140} viva />
+            </div>
           </div>
+        ))}
+        <div className="mi-capa-frasco">
+          <FrascoPrincipal doses={CAPA_DOSES} altura={300} borbulhando />
         </div>
-      ))}
-      <div className="mi-capa-frasco">
-        <FrascoPrincipal doses={CAPA_DOSES} altura={300} borbulhando />
       </div>
       <button className="mi-capa-comecar" onClick={comecar} autoFocus>
         <IconeBrilho /> começar

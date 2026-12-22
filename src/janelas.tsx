@@ -218,7 +218,7 @@ export function JanelaMetodo({
   escondePocao?: boolean;
 }) {
   return (
-    <div className={`mi-modal${chegando ? ' chegando' : ''}`} role="dialog" aria-modal="true" aria-label={m.nome} onClick={(e) => e.stopPropagation()}>
+    <div className={`mi-modal${chegando ? ' chegando' : ''}`} role="dialog" tabIndex={-1} aria-modal="true" aria-label={m.nome} onClick={(e) => e.stopPropagation()}>
       <div className="mi-modal-arte">
         <div className="mi-halo" style={{ background: `radial-gradient(circle, ${m.cor}55 0%, transparent 68%)` }}>
           <div className="mi-modal-pocao" style={escondePocao ? { opacity: 0 } : undefined}>
@@ -268,7 +268,7 @@ export function JanelaMetodo({
 export function JanelaEaster({ ing, fechar }: { ing: Ing; fechar: () => void }) {
   const e = EASTER_EGGS[ing];
   return (
-    <div className="mi-modal" role="dialog" aria-modal="true" aria-label={e.titulo} onClick={(ev) => ev.stopPropagation()}>
+    <div className="mi-modal" role="dialog" tabIndex={-1} aria-modal="true" aria-label={e.titulo} onClick={(ev) => ev.stopPropagation()}>
       <div className="mi-modal-arte">
         <div className="mi-halo" style={{ background: `radial-gradient(circle, ${ING[ing].cor}55 0%, transparent 68%)` }}>
           <FrascoPrincipal doses={Array.from({ length: CAPACIDADE }, (_, k) => ({ id: k, ing }))} altura={290} borbulhando />

@@ -5,9 +5,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as EventoPonteiro, ReactNode } from 'react';
 import { gravarJaArrastou, gravarMudo, gravarSave, gravarTema, lerJaArrastou, lerMudo, lerSave, lerTema } from './armazenamento';
 import { Capa } from './capa';
-import { CAPACIDADE, ING, INGREDIENTES, METODO, METODOS, contar, encontrarMetodo } from './dados';
+import { CAPACIDADE, COR_FUNDO, COR_FUNDO_CLARO, ING, INGREDIENTES, METODO, METODOS, contar, encontrarMetodo } from './dados';
 import type { ControleFrasco, Dose, Ing, Metodo, MetodoId } from './dados';
 import { CSS } from './estilo';
+import compactoCSS from './compacto.css?inline';
 import { FrascoIngrediente, FrascoPrincipal } from './frascos';
 import { IconeAjuda, IconeBrilho, IconeFrasco, IconeGarrafinha, IconeIng, IconeLivro, IconeLua, IconeMais, IconeMenos, IconeOlho, IconePergaminho, IconeSol, IconeSom, IconeVoltar } from './icones';
 import { JanelaEaster, JanelaMetodo, Transformacao } from './janelas';
@@ -34,6 +35,8 @@ export default function Ideatron() {
 
   const raiz = useRef<HTMLDivElement>(null);
   const [escala, setEscala] = useState(1);
+  // Quando reduzir o palco prejudicaria a leitura, os painéis passam a ocupar o fluxo da página.
+  const compacto = escala < 0.82;
   useLayoutEffect(() => {
     const el = raiz.current;
     if (!el) return;
@@ -55,7 +58,10 @@ export default function Ideatron() {
   const [visiveis, setVisiveis] = useState<Partial<Record<MetodoId, boolean>>>({});
   const [descobertos, setDescobertos] = useState<MetodoId[]>(lerSave);
   const [claro, setClaro] = useState(lerTema);
-  useEffect(() => gravarTema(claro), [claro]);
+  useEffect(() => {
+    gravarTema(claro);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', claro ? COR_FUNDO_CLARO : COR_FUNDO);
+  }, [claro]);
   const [mudo, setMudo] = useState(lerMudo);
   useEffect(criarAudio, []);
   useEffect(() => {
@@ -179,10 +185,10 @@ export default function Ideatron() {
   };
   const arr = useRef<Arrasto | null>(null);
 
-  /** posição de um ponto da tela nas coordenadas do palco (1344 × 756) */
+  /** A posição do palco já inclui a rolagem. No modo compacto não há escala. */
   const noPalco = (cx: number, cy: number) => {
     const r = palco.current!.getBoundingClientRect();
-    const s = r.width / 1344;
+    const s = compacto ? 1 : r.width / 1344;
     return { x: (cx - r.left) / s, y: (cy - r.top) / s, s };
   };
   const retPalco = (el: Element) => {
@@ -331,6 +337,7 @@ export default function Ideatron() {
   const encerrarArrasto = () => {
     const a = arr.current;
     if (a) {
+      setSobreFrasco(false);
       pararDespejo(a);
       limparTimersArrasto(a);
       a.parar();
@@ -341,7 +348,7 @@ export default function Ideatron() {
   };
 
   function aoApertar(e: EventoPonteiro<HTMLDivElement>, ing: Ing) {
-    if (e.button !== 0 || pode.current.ocupado) return;
+    if (!e.isPrimary || e.button !== 0 || pode.current.ocupado) return;
     if (arr.current) encerrarArrasto(); // uma garrafinha ainda voltando: termina na hora
     e.currentTarget.setPointerCapture(e.pointerId);
     arr.current = {
@@ -379,7 +386,8 @@ export default function Ideatron() {
       const r = retPalco(e.currentTarget);
       a.ativo = true;
       a.casa = { x: r.x, y: r.y, r: 0 };
-      a.pega = { x: p.x - r.x, y: p.y - r.y };
+      const inicio = noPalco(a.inicio.x, a.inicio.y);
+      a.pega = { x: (inicio.x - r.x) * 70 / r.w, y: (inicio.y - r.y) * 91.5 / r.h };
       a.pose = { ...a.casa };
       a.ultimo = { x: p.x, t: performance.now() };
       setArrasto(a.ing);
@@ -496,6 +504,7 @@ export default function Ideatron() {
 
   function preparar(m: Metodo) {
     if (ocupado) return;
+    if (compacto) raiz.current?.scrollTo({ top: 0, behavior: semMovimento() ? 'instant' : 'smooth' });
     limparTimers();
     setAviso(null);
     setDoses([]);
@@ -507,6 +516,7 @@ export default function Ideatron() {
 
   function misturar() {
     if (ocupado) return;
+    encerrarArrasto();
     if (!doses.length) {
       setAviso('o frasco está vazio. adicione ingredientes primeiro.');
       return;
@@ -554,6 +564,17 @@ export default function Ideatron() {
     setJanela(null);
   }
 
+  useLayoutEffect(() => {
+    raiz.current?.scrollTo(0, 0);
+  }, [aba, compacto]);
+
+  const bloqueado = !!janela || !!trans;
+  useLayoutEffect(() => {
+    if (janela && janela.tipo !== 'tutorial' && janela.tipo !== 'reiniciar') {
+      palco.current?.querySelector<HTMLElement>('.mi-modal')?.focus({ preventScroll: true });
+    }
+  }, [janela]);
+
   useEffect(() => {
     if (!janela) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !trans && fecharJanela();
@@ -568,7 +589,7 @@ export default function Ideatron() {
     subtitulo = (
       <>
         {INGREDIENTES.filter((i) => contagem[i.id] > 0).map((i) => (
-          <span className="mi-chip" key={i.id}>
+          <span className="mi-chip" key={i.id} role="img" aria-label={`${i.nome}: ${contagem[i.id]}`}>
             <IconeIng ing={i.id} c={i.cor} s={14} /> {contagem[i.id]}
           </span>
         ))}
@@ -577,14 +598,16 @@ export default function Ideatron() {
     );
 
   return (
-    <div className={`mi-root${claro ? ' claro' : ''}`} ref={raiz} onPointerDownCapture={ligarAudio} onKeyDownCapture={ligarAudio}>
+    <div className={`mi-root${claro ? ' claro' : ''}${bloqueado ? ' bloqueado' : ''}`} ref={raiz} onPointerDownCapture={ligarAudio} onKeyDownCapture={ligarAudio}>
       <style>{CSS}</style>
+      {compacto && <style>{compactoCSS}</style>}
       {DIAGNOSTICO && <DiagnosticoSom />}
-      <div className="mi-stage" ref={palco} style={{ transform: `translate(-50%, -50%) scale(${escala})` }}>
-        <Fundo claro={claro} />
+      <div className="mi-stage" ref={palco} style={{ transform: compacto ? undefined : `translate(-50%, -50%) scale(${escala})` }}>
+        {!compacto && <Fundo claro={claro} />}
 
         <button
           className="mi-tema"
+          inert={bloqueado}
           role="switch"
           aria-checked={claro}
           aria-label="modo claro"
@@ -605,6 +628,7 @@ export default function Ideatron() {
 
         <button
           className="mi-som"
+          inert={bloqueado}
           aria-pressed={mudo}
           aria-label="silenciar sons"
           title={mudo ? 'ligar os sons' : 'silenciar os sons'}
@@ -622,196 +646,200 @@ export default function Ideatron() {
           <IconeSom mudo={mudo} />
         </button>
 
-        <div className="mi-abas" role="tablist" aria-label="telas">
-          <button className="mi-aba" role="tab" aria-selected={aba === 'mistura'} onClick={() => {
-              if (aba !== 'mistura') tocar('aba');
-              setAba('mistura');
-            }}>
-            <IconeFrasco /> mistura
-          </button>
-          <button className="mi-aba" role="tab" aria-selected={aba === 'catalogo'} onClick={() => {
-              if (aba !== 'catalogo') tocar('aba');
-              setAba('catalogo');
-            }}>
-            <IconeLivro /> catálogo
-          </button>
-        </div>
+        <div className="mi-jogo" inert={bloqueado || capa !== 'fechada'}>
+          <div className="mi-abas" role="tablist" aria-label="telas">
+            <button className="mi-aba" role="tab" aria-selected={aba === 'mistura'} onClick={() => {
+                if (aba !== 'mistura') tocar('aba');
+                setAba('mistura');
+              }}>
+              <IconeFrasco /> mistura
+            </button>
+            <button className="mi-aba" role="tab" aria-selected={aba === 'catalogo'} onClick={() => {
+                if (aba !== 'catalogo') tocar('aba');
+                encerrarArrasto();
+                setAba('catalogo');
+              }}>
+              <IconeLivro /> catálogo
+            </button>
+          </div>
 
-        {aba === 'mistura' ? (
-          <button className="mi-topo-btn" onClick={() => setJanela({ tipo: 'tutorial' })}>
-            <IconeAjuda /> ver tutorial
-          </button>
-        ) : (
-          <button className="mi-topo-btn" onClick={() => setJanela({ tipo: 'reiniciar' })} disabled={!descobertos.length}>
-            <IconeVoltar /> reiniciar catálogo
-          </button>
-        )}
+          {aba === 'mistura' ? (
+            <button className="mi-topo-btn" onClick={() => setJanela({ tipo: 'tutorial' })}>
+              <IconeAjuda /> ver tutorial
+            </button>
+          ) : (
+            <button className="mi-topo-btn" onClick={() => setJanela({ tipo: 'reiniciar' })} disabled={!descobertos.length}>
+              <IconeVoltar /> reiniciar catálogo
+            </button>
+          )}
 
-        {aba === 'mistura' ? (
-          <>
-            {/* ingredientes */}
-            <section className="mi-painel" style={{ left: 57, width: 345 }} aria-label="ingredientes">
-              <div className="mi-titulo">
-                <IconeGarrafinha /> ingredientes
-              </div>
-              {!jaArrastou && (
-                <div className={`mi-dica${dicaSumindo ? ' sumida' : ''}`} aria-hidden={dicaSumindo}>
-                  dica: tente arrastar um ingrediente até o frasco
+          {aba === 'mistura' ? (
+            <>
+              {/* ingredientes */}
+              <section className="mi-painel mi-ingredientes" aria-label="ingredientes">
+                <div className="mi-titulo">
+                  <IconeGarrafinha /> ingredientes
                 </div>
-              )}
-              <div className="mi-grade-ing">
-                {INGREDIENTES.map((ing) => {
-                  const n = contagem[ing.id];
-                  return (
-                    <div className="mi-ing" key={ing.id}>
-                      {n > 0 && (
-                        <span className="mi-qtd" style={{ background: ing.cor }} aria-label={`${n} doses no frasco`}>
-                          ×{n}
-                        </span>
-                      )}
-                      <div
-                        className={`mi-garrafa${arrasto === ing.id ? ' erguida' : ''}${ocupado ? ' parada' : ''}`}
-                        onPointerDown={(e) => aoApertar(e, ing.id)}
-                        onPointerMove={aoMover}
-                        onPointerUp={(e) => aoSoltar(e)}
-                        onPointerCancel={(e) => aoSoltar(e, true)}
-                        onMouseEnter={arrasto ? undefined : balancarPocao}
-                        title={`arraste até o frasco para adicionar ${ing.nome}`}
-                      >
-                        <FrascoIngrediente ing={ing} marola={INGREDIENTES.indexOf(ing) * 0.85} />
-                      </div>
-                      <div className="mi-ing-nome">{ing.nome}</div>
-                      <div className="mi-ing-sub">{ing.sub}</div>
-                      <div className={`mi-botoes${n > 0 ? ' com-rem' : ''}`}>
+                {!jaArrastou && (
+                  <div className={`mi-dica${dicaSumindo ? ' sumida' : ''}`} aria-hidden={dicaSumindo}>
+                    dica: tente arrastar um ingrediente até o frasco
+                  </div>
+                )}
+                <div className="mi-grade-ing">
+                  {INGREDIENTES.map((ing) => {
+                    const n = contagem[ing.id];
+                    return (
+                      <div className="mi-ing" key={ing.id}>
                         {n > 0 && (
-                          <button className="mi-rem" onClick={() => remover(ing.id)} disabled={ocupado} aria-label={`remover uma dose de ${ing.nome}`}>
-                            <IconeMenos />
-                          </button>
-                        )}
-                        <button className="mi-add" onClick={() => adicionar(ing.id)} disabled={ocupado || cheio}>
-                          <IconeMais /> adicionar
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* frasco */}
-            <section className="mi-painel" style={{ left: 438, width: 468 }} aria-label="frasco de mistura">
-              <div className="mi-centro-h">monte seu método de ideação</div>
-              <div className={`mi-centro-sub${aviso ? ' erro' : ''}`} aria-live="polite">
-                {subtitulo}
-              </div>
-              {doses.length > 0 && fase === 'livre' && (
-                <button className="mi-esvaziar" onClick={esvaziar}>
-                  <IconeVoltar /> esvaziar
-                </button>
-              )}
-              <div className="mi-frasco" ref={frascoEl}>
-                <div
-                  className={`mi-frasco-brilho${sobreFrasco ? ' aceso' : ''}`}
-                  style={{ background: `radial-gradient(closest-side, ${arrasto ? ING[arrasto].cor : '#fff'} 0%, transparent 100%)` }}
-                />
-                <FrascoPrincipal
-                  doses={doses}
-                  cor={corFinal}
-                  borbulhando={fase === 'misturando' || fase === 'sucesso'}
-                  reativo
-                  leve={fase === 'preparando'}
-                  controleRef={controleFrasco}
-                />
-              </div>
-              <button
-                className="mi-misturar"
-                onClick={() => {
-                  tocar('clique');
-                  misturar();
-                }}
-                disabled={ocupado}
-              >
-                <IconeBrilho /> misturar poção!
-              </button>
-            </section>
-
-            {/* receitas */}
-            <section className="mi-painel" style={{ left: 942, width: 345 }} aria-label="receitas">
-              <div className="mi-titulo">
-                <IconePergaminho /> lista de receita das poções/métodos
-              </div>
-              <ul className="mi-lista">
-                {METODOS.map((mt) => {
-                  const visivel = !!visiveis[mt.id];
-                  return (
-                    <li className="mi-item" key={mt.id}>
-                      <span className={`mi-item-ico${descobertos.includes(mt.id) ? '' : ' oculto'}`}>
-                        <Pocao id={mt.id} w={30} h={36} />
-                      </span>
-                      <div className="mi-item-txt">
-                        <span className="mi-item-nome">{mt.nome}</span>
-                        {visivel && (
-                          <span className="mi-receita">
-                            {mt.receita.map(([i, n]) => (
-                              <span key={i}>
-                                <IconeIng ing={i} c={ING[i].cor} s={12} />
-                                {n}
-                              </span>
-                            ))}
+                          <span className="mi-qtd" style={compacto ? { borderColor: ing.cor } : { background: ing.cor }} aria-label={`${n} doses de ${ing.nome} no frasco`}>
+                            ×{n}
                           </span>
                         )}
+                        <div
+                          className={`mi-garrafa${arrasto === ing.id ? ' erguida' : ''}${ocupado ? ' parada' : ''}`}
+                          onPointerDown={(e) => aoApertar(e, ing.id)}
+                          onPointerMove={aoMover}
+                          onPointerUp={(e) => aoSoltar(e)}
+                          onPointerCancel={(e) => aoSoltar(e, true)}
+                          onLostPointerCapture={(e) => aoSoltar(e, true)}
+                          onMouseEnter={arrasto ? undefined : balancarPocao}
+                          title={`arraste até o frasco para adicionar ${ing.nome}`}
+                        >
+                          <FrascoIngrediente ing={ing} marola={INGREDIENTES.indexOf(ing) * 0.85} />
+                        </div>
+                        <div className="mi-ing-nome">{ing.nome}</div>
+                        <div className="mi-ing-sub">{ing.sub}</div>
+                        <div className={`mi-botoes${n > 0 ? ' com-rem' : ''}`}>
+                          {n > 0 && (
+                            <button className="mi-rem" onClick={() => remover(ing.id)} disabled={ocupado} aria-label={`remover uma dose de ${ing.nome}`}>
+                              <IconeMenos />
+                            </button>
+                          )}
+                          <button className="mi-add" aria-label={`adicionar uma dose de ${ing.nome}`} onClick={() => adicionar(ing.id)} disabled={ocupado || cheio}>
+                            <IconeMais /> adicionar
+                          </button>
+                        </div>
                       </div>
-                      <button
-                        className="mi-olho"
-                        onClick={() => {
-                          tocar('clique');
-                          setVisiveis((o) => ({ ...o, [mt.id]: !visivel }));
-                        }}
-                        aria-label={visivel ? `esconder receita de ${mt.nome}` : `mostrar receita de ${mt.nome}`}
-                        aria-pressed={visivel}
-                      >
-                        <IconeOlho fechado={!visivel} />
-                      </button>
-                      {visivel && (
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* frasco */}
+              <section className="mi-painel mi-mistura" aria-label="frasco de mistura">
+                <div className="mi-centro-h">monte seu método de ideação</div>
+                <div className={`mi-centro-sub${aviso ? ' erro' : ''}`} aria-live="polite">
+                  {subtitulo}
+                </div>
+                {doses.length > 0 && fase === 'livre' && (
+                  <button className="mi-esvaziar" onClick={esvaziar} aria-label="esvaziar o frasco" title="esvaziar o frasco">
+                    <IconeVoltar /> <span>esvaziar</span>
+                  </button>
+                )}
+                <div className="mi-frasco" ref={frascoEl}>
+                  <div
+                    className={`mi-frasco-brilho${sobreFrasco ? ' aceso' : ''}`}
+                    style={{ background: `radial-gradient(closest-side, ${arrasto ? ING[arrasto].cor : '#fff'} 0%, transparent 100%)` }}
+                  />
+                  <FrascoPrincipal
+                    doses={doses}
+                    cor={corFinal}
+                    borbulhando={fase === 'misturando' || fase === 'sucesso'}
+                    reativo
+                    leve={fase === 'preparando'}
+                    controleRef={controleFrasco}
+                  />
+                </div>
+                <button
+                  className="mi-misturar"
+                  onClick={() => {
+                    tocar('clique');
+                    misturar();
+                  }}
+                  disabled={ocupado}
+                >
+                  <IconeBrilho /> misturar <span>poção!</span>
+                </button>
+              </section>
+
+              {/* receitas */}
+              <section className="mi-painel mi-receitas" aria-label="receitas">
+                <div className="mi-titulo">
+                  <IconePergaminho /> receitas das poções ({descobertos.length}/{METODOS.length} descobertas)
+                </div>
+                <ul className="mi-lista">
+                  {METODOS.map((mt) => {
+                    const visivel = !!visiveis[mt.id];
+                    return (
+                      <li className="mi-item" key={mt.id}>
+                        <span className={`mi-item-ico${descobertos.includes(mt.id) ? '' : ' oculto'}`}>
+                          <Pocao id={mt.id} w={30} h={36} />
+                        </span>
+                        <div className="mi-item-txt">
+                          <span className="mi-item-nome">{mt.nome}</span>
+                          {visivel && (
+                            <span className="mi-receita">
+                              {mt.receita.map(([i, n]) => (
+                                <span key={i} role="img" aria-label={`${ING[i].nome}: ${n}`}>
+                                  <IconeIng ing={i} c={ING[i].cor} s={12} />
+                                  {n}
+                                </span>
+                              ))}
+                            </span>
+                          )}
+                        </div>
                         <button
-                          className="mi-preparar"
+                          className="mi-olho"
                           onClick={() => {
                             tocar('clique');
-                            preparar(mt);
+                            setVisiveis((o) => ({ ...o, [mt.id]: !visivel }));
                           }}
-                          disabled={ocupado}
+                          aria-label={visivel ? `esconder receita de ${mt.nome}` : `mostrar receita de ${mt.nome}`}
+                          aria-pressed={visivel}
                         >
-                          preparar
+                          <IconeOlho fechado={!visivel} />
                         </button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          </>
-        ) : (
-          <div className="mi-catalogo" role="list" aria-label="catálogo de poções">
-            {METODOS.map((mt) => {
-              const ok = descobertos.includes(mt.id);
-              return (
-                <button
-                  key={mt.id}
-                  role="listitem"
-                  className={`mi-carta${ok ? '' : ' bloqueada'}`}
-                  disabled={!ok}
-                  onClick={() => setJanela({ tipo: 'metodo', id: mt.id, novo: false })}
-                  onMouseEnter={ok ? balancarPocao : undefined}
-                  aria-label={ok ? `ver ${mt.nome}` : 'poção ainda não descoberta'}
-                >
-                  <Pocao id={mt.id} w={200} h={196} viva={ok} />
-                  {!ok && <span className="mi-interroga">?</span>}
-                  <span className="mi-carta-nome">{ok ? mt.nome : '???'}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+                        {visivel && (
+                          <button
+                            className="mi-preparar"
+                            aria-label={`preparar ${mt.nome}`}
+                            onClick={() => {
+                              tocar('clique');
+                              preparar(mt);
+                            }}
+                            disabled={ocupado}
+                          >
+                            preparar
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            </>
+          ) : (
+            <div className="mi-catalogo" role="group" aria-label="catálogo de poções">
+              {METODOS.map((mt) => {
+                const ok = descobertos.includes(mt.id);
+                return (
+                  <button
+                    key={mt.id}
+                    className={`mi-carta${ok ? '' : ' bloqueada'}`}
+                    disabled={!ok}
+                    onClick={() => setJanela({ tipo: 'metodo', id: mt.id, novo: false })}
+                    onMouseEnter={ok ? balancarPocao : undefined}
+                    aria-label={ok ? `ver ${mt.nome}` : 'poção ainda não descoberta'}
+                  >
+                    <Pocao id={mt.id} w={200} h={196} viva={ok} />
+                    {!ok && <span className="mi-interroga">?</span>}
+                    <span className="mi-carta-nome">{ok ? mt.nome : '???'}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
 
         {/* cópia da garrafinha que segue o cursor e o filete que ela despeja */}
         <div className="mi-filete" ref={filete} />
@@ -842,13 +870,13 @@ export default function Ideatron() {
                 <div className="mi-modal-corpo">
                   <h2>reiniciar catálogo?</h2>
                   <p style={{ marginTop: 12 }}>
-                    As {descobertos.length} poções descobertas nesta sessão vão sumir do catálogo e você começa do zero.
+                    {descobertos.length === 1 ? 'A poção descoberta nesta sessão vai' : `As ${descobertos.length} poções descobertas nesta sessão vão`} sumir do catálogo e você começa do zero.
                   </p>
                   <div className="mi-acoes">
                     <button className="mi-btn primario" onClick={reiniciarCatalogo}>
                       reiniciar
                     </button>
-                    <button className="mi-btn" onClick={() => fecharJanela()}>
+                    <button className="mi-btn" onClick={() => fecharJanela()} autoFocus>
                       cancelar
                     </button>
                   </div>

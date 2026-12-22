@@ -242,7 +242,7 @@ export function JanelaTutorial({ fechar }: { fechar: () => void }) {
       <button className="mi-fechar" onClick={fechar} aria-label="fechar tutorial">
         <IconeFechar />
       </button>
-      <div className="mi-tut-topo">
+      <div className="mi-tut-topo" key={pag}>
         <div className="mi-tut-cena" key={`cena-${pag}`} style={{ '--dur': `${p.dur}s` } as React.CSSProperties} aria-hidden>
           {p.cena}
           <span className="mi-tut-progresso" />
