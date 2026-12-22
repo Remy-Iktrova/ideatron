@@ -11,8 +11,8 @@ const FONTES = `${import.meta.env.BASE_URL}fontes/`;
 export const CSS = `
 @font-face{font-family:'Comfortaa';font-style:normal;font-weight:300 700;font-display:swap;src:url(${FONTES}comfortaa-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Comfortaa';font-style:normal;font-weight:300 700;font-display:swap;src:url(${FONTES}comfortaa-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-.mi-root{--fundo:${COR_FUNDO};--texto:#fff;--texto-2:#9AA0AB;--texto-3:#C9CDD6;--texto-forte:#E6E8EC;--texto-corpo:#DADDE3;--painel:#1F232B;--contorno:#fff;--contorno-2:#8D939E;--card-borda:#3A3F4A;--superficie:#23272F;--superficie-2:#2A2E37;--btn-borda:#4A4F5A;--btn-borda-hover:#C9CDD6;--aba-inativa:#C3C7D0;--erro:#FF9FA9;--bloq-nome:#6B717D;--overlay:rgba(12,14,19,.74);--selo-texto:#7FE6DB;--selo-fundo:rgba(14,116,112,.25);--foco:#6FE3D8;--sombra-frasco:#363A45;--silhueta:brightness(0) invert(1);--silhueta-op:.07}
-.mi-root.claro{--fundo:${COR_FUNDO_CLARO};--texto:#1F232B;--texto-2:#626977;--texto-3:#4A5160;--texto-forte:#2A2F3A;--texto-corpo:#3A404C;--painel:#FFFFFF;--contorno:#6A7180;--contorno-2:#B4BBC6;--card-borda:#DDE2EA;--superficie:#F6F8FB;--superficie-2:#E8ECF2;--btn-borda:#C5CCD7;--btn-borda-hover:#6B7382;--aba-inativa:#4A5160;--erro:#C0304A;--bloq-nome:#8A919D;--overlay:rgba(40,46,58,.45);--selo-texto:#0B5F5B;--selo-fundo:rgba(14,116,112,.12);--foco:${TEAL};--sombra-frasco:#D3D9E2;--silhueta:brightness(0);--silhueta-op:.08}
+.mi-root{--fundo:${COR_FUNDO};--texto:#fff;--texto-2:#9AA0AB;--texto-3:#C9CDD6;--texto-forte:#E6E8EC;--texto-corpo:#DADDE3;--painel:#1F232B;--contorno:#fff;--card-borda:#3A3F4A;--superficie:#23272F;--superficie-2:#2A2E37;--btn-borda:#4A4F5A;--btn-borda-hover:#C9CDD6;--aba-inativa:#C3C7D0;--erro:#FF9FA9;--bloq-nome:#6B717D;--overlay:rgba(12,14,19,.74);--selo-texto:#7FE6DB;--selo-fundo:rgba(14,116,112,.25);--foco:#6FE3D8;--sombra-frasco:#363A45;--silhueta:brightness(0) invert(1);--silhueta-op:.07}
+.mi-root.claro{--fundo:${COR_FUNDO_CLARO};--texto:#1F232B;--texto-2:#626977;--texto-3:#4A5160;--texto-forte:#2A2F3A;--texto-corpo:#3A404C;--painel:#FFFFFF;--contorno:#6A7180;--card-borda:#DDE2EA;--superficie:#F6F8FB;--superficie-2:#E8ECF2;--btn-borda:#C5CCD7;--btn-borda-hover:#6B7382;--aba-inativa:#4A5160;--erro:#C0304A;--bloq-nome:#8A919D;--overlay:rgba(40,46,58,.45);--selo-texto:#0B5F5B;--selo-fundo:rgba(14,116,112,.12);--foco:${TEAL};--sombra-frasco:#D3D9E2;--silhueta:brightness(0);--silhueta-op:.08}
 .mi-root{transition:color .3s}
 .mi-painel,.mi-carta,.mi-modal,.mi-ing,.mi-item,.mi-abas{transition:background-color .3s,border-color .3s,color .3s}
 .mi-titulo svg{color:var(--texto-3)}
@@ -271,6 +271,8 @@ export const CSS = `
 .mi-p-ing{left:57px;width:345px}
 .mi-p-frasco{left:438px;width:468px}
 .mi-p-rec{left:942px;width:345px}
+/* receitas e ingredientes com a borda no cinza dos botões (o mesmo do silenciar): o frasco do centro, de borda cheia, é o destaque */
+.mi-p-rec,.mi-p-ing{border-color:var(--btn-borda)}
 .mi-root button,.mi-garrafa{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .mi-garrafa{touch-action:none}
 .mi-girar{display:none}
@@ -288,8 +290,6 @@ export const CSS = `
 .mi-root.retrato .mi-p-rec{top:68px;height:224px}
 .mi-root.retrato .mi-p-frasco{top:304px;height:346px}
 .mi-root.retrato .mi-p-ing{top:662px;height:206px}
-/* em pé, receitas e ingredientes ficam com a borda cinza: o frasco do centro (borda cheia) é o destaque */
-.mi-root.retrato :is(.mi-p-rec,.mi-p-ing){border-color:var(--contorno-2)}
 .mi-root.retrato .mi-titulo{left:14px;top:12px;font-size:13px;gap:8px}
 .mi-root.retrato .mi-titulo svg{width:18px;height:18px}
 .mi-rec-grade{position:absolute;left:12px;right:12px;top:40px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:62px;gap:8px}
