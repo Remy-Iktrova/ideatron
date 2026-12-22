@@ -27,7 +27,7 @@ const PALCO_RETRATO = { w: 430, h: 880 };
 /** abaixo desta proporção (largura / altura) a tela usa o palco em pé */
 const RETRATO_ABAIXO = 0.85;
 /** frasco principal um pouco menor em pé, para caber entre as receitas e os ingredientes */
-const ALTURA_FRASCO_RETRATO = 246;
+const ALTURA_FRASCO_RETRATO = 216;
 
 /* ------------------------------------------------------------ componente */
 
@@ -778,7 +778,7 @@ export default function Ideatron() {
                           }}
                         >
                           <span className={`mi-item-ico${descobertos.includes(mt.id) ? '' : ' oculto'}`}>
-                            <Pocao id={mt.id} w={26} h={31} />
+                            <Pocao id={mt.id} w={24} h={29} />
                           </span>
                           <span className="mi-rec-nome">{mt.nome}</span>
                         </button>

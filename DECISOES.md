@@ -178,9 +178,10 @@ Pedido do usuário: a poção principal no centro, os ingredientes embaixo dela 
 - **De cima para baixo:**
   - barra: tema, som, abas e um botão "?" para o tutorial (no catálogo, o "?" vira o botão de reiniciar);
   - **receitas compactas:** grade 4 × 2 com as poções (a silhueta até ser descoberta). Tocar numa mostra, na linha de baixo, a receita dela e o botão "preparar";
-  - **frasco principal** no centro, um pouco menor (altura 246, `ALTURA_FRASCO_RETRATO`), com "esvaziar" e "misturar poção!";
+  - **frasco principal** no centro, um pouco menor (altura 216, `ALTURA_FRASCO_RETRATO`), com "esvaziar" e "misturar poção!";
   - **ingredientes compactos:** os 4 numa linha, com as garrafinhas no tamanho normal, nome e botões + e − (só ícone; o nome acessível continua "adicionar rapidez" etc.). Arrastar até o frasco funciona com o dedo.
 - **Catálogo:** 2 colunas × 4 linhas, sem rolagem.
+- **Respiro (ajuste pedido pelo usuário depois de testar no celular):** os botões "preparar" e +/− e as bordas dos painéis estavam apertados. Agora há 12 unidades entre os painéis e embaixo do último, 14 nas laterais, 12 a 14 entre os botões e as bordas, e 8 entre os cards. Para caber sem encolher o resto (num celular comum quem limita é a altura), o frasco foi para 216 de altura e as garrafinhas ficaram 10% menores em pé.
 - **Janelas:** em coluna (arte em cima, texto embaixo), largura 404. O tutorial põe o texto em cima e a cena embaixo (a cena encolhe um pouco com `zoom`), com altura mínima fixa para a janela não pular entre as páginas. Com uma janela aberta, os botões de tema e som ficam embaixo do escurecido.
 - **Capa:** título, frasco e "começar" no centro; quatro poções dos lados do frasco e quatro numa fileira embaixo do botão.
 - **Cenário do fundo:** fica de fora em pé (a arte foi desenhada para a tela deitada); aparece só a cor de fundo.

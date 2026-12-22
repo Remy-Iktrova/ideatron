@@ -284,38 +284,39 @@ export const CSS = `
 .mi-root.retrato .mi-aba{font-size:13.5px;gap:6px;border-radius:9px}
 .mi-root.retrato .mi-aba svg{width:18px;height:18px}
 .mi-root.retrato .mi-topo-btn{right:12px;top:12px;width:40px;height:40px;padding:0;justify-content:center;font-size:0;gap:0}
-.mi-root.retrato .mi-painel{left:12px;width:406px;border-width:2.5px;border-radius:16px}
-.mi-root.retrato .mi-p-rec{top:64px;height:214px}
-.mi-root.retrato .mi-p-frasco{top:286px;height:368px}
+.mi-root.retrato .mi-painel{left:14px;width:402px;border-width:2.5px;border-radius:16px}
+.mi-root.retrato .mi-p-rec{top:68px;height:224px}
+.mi-root.retrato .mi-p-frasco{top:304px;height:346px}
 .mi-root.retrato .mi-p-ing{top:662px;height:206px}
 .mi-root.retrato .mi-titulo{left:14px;top:12px;font-size:13px;gap:8px}
 .mi-root.retrato .mi-titulo svg{width:18px;height:18px}
-.mi-rec-grade{position:absolute;left:10px;right:10px;top:40px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:64px;gap:6px}
-.mi-rec-item{border:2px solid var(--card-borda);border-radius:10px;background:var(--superficie);color:var(--texto);font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 4px;transition:border-color .15s,background .15s}
+.mi-rec-grade{position:absolute;left:12px;right:12px;top:40px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:62px;gap:8px}
+.mi-rec-item{border:2px solid var(--card-borda);border-radius:10px;background:var(--superficie);color:var(--texto);font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 4px;transition:border-color .15s,background .15s}
 .mi-rec-item.ativa{border-color:${TEAL};background:var(--selo-fundo)}
-.mi-rec-item .mi-item-ico{width:26px;height:31px}
-.mi-rec-nome{font-size:9.5px;font-weight:700;line-height:1.15;letter-spacing:-.2px;text-align:center}
-.mi-rec-detalhe{position:absolute;left:12px;right:12px;top:180px;height:26px;display:flex;align-items:center;gap:10px}
+.mi-rec-item .mi-item-ico{width:24px;height:29px}
+.mi-rec-nome{font-size:9.5px;font-weight:700;line-height:1.1;letter-spacing:-.2px;text-align:center}
+.mi-rec-detalhe{position:absolute;left:14px;right:12px;top:178px;height:30px;display:flex;align-items:center;gap:10px}
 .mi-rec-detalhe .mi-item-nome{flex:none;font-size:12px}
 .mi-rec-detalhe .mi-receita{font-size:12px;gap:8px}
-.mi-rec-detalhe .mi-preparar{margin-left:auto;height:26px}
+.mi-rec-detalhe .mi-preparar{margin-left:auto;height:30px;padding:0 14px}
 .mi-rec-vazio{width:100%;font-size:11px;color:var(--texto-2);text-align:center}
 @media (hover:hover){.mi-rec-item:not(.ativa):hover{border-color:var(--btn-borda-hover)}}
 .mi-root.retrato .mi-centro-h{top:12px;font-size:18px}
 .mi-root.retrato .mi-centro-sub{top:38px;left:14px;right:14px;font-size:11px}
-.mi-root.retrato .mi-frasco{top:60px}
+.mi-root.retrato .mi-frasco{top:58px}
 .mi-root.retrato .mi-esvaziar{right:10px;top:56px;height:28px}
-.mi-root.retrato .mi-misturar{bottom:12px;width:230px;height:44px}
+.mi-root.retrato .mi-misturar{bottom:14px;width:230px;height:42px}
 .mi-root.retrato .mi-dica{left:auto;right:14px;top:14px;font-size:10px}
-.mi-root.retrato .mi-grade-ing{left:10px;right:10px;top:36px;grid-template-columns:repeat(4,1fr);grid-auto-rows:162px;gap:6px}
+.mi-root.retrato .mi-grade-ing{left:12px;right:12px;top:38px;grid-template-columns:repeat(4,1fr);grid-auto-rows:156px;gap:8px}
 .mi-root.retrato .mi-ing{padding-top:8px;border-radius:12px}
-.mi-root.retrato .mi-ing-nome{margin-top:4px;font-size:12.5px}
+.mi-root.retrato .mi-garrafa>svg{display:block;width:63px;height:82px}
+.mi-root.retrato .mi-ing-nome{margin-top:3px;font-size:12.5px}
 .mi-root.retrato .mi-ing-sub{display:none}
 .mi-root.retrato .mi-qtd{top:5px;right:5px;min-width:24px;height:19px;padding:0 5px;font-size:11px}
-.mi-root.retrato .mi-botoes{margin-top:6px;gap:4px}
-.mi-root.retrato .mi-add,.mi-root.retrato .mi-botoes.com-rem .mi-add{width:42px;height:30px;padding:0;gap:0;font-size:0}
-.mi-root.retrato .mi-rem{width:30px;height:30px}
-.mi-root.retrato .mi-catalogo{left:12px;top:64px;grid-template-columns:repeat(2,199px);grid-auto-rows:195px;gap:8px}
+.mi-root.retrato .mi-botoes{margin-top:7px;gap:5px}
+.mi-root.retrato .mi-add,.mi-root.retrato .mi-botoes.com-rem .mi-add{width:42px;height:28px;padding:0;gap:0;font-size:0}
+.mi-root.retrato .mi-rem{width:30px;height:28px}
+.mi-root.retrato .mi-catalogo{left:14px;top:68px;grid-template-columns:repeat(2,196px);grid-auto-rows:192px;gap:10px}
 .mi-root.retrato .mi-carta{padding-top:8px;border-width:2.5px}
 .mi-root.retrato .mi-carta>svg{width:140px;height:137px}
 .mi-root.retrato .mi-carta-nome{bottom:14px;font-size:14px}
