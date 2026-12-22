@@ -182,6 +182,7 @@ Feito depois de uma revisão de código e de segurança pedida pelo usuário:
 - **`.env.local` apagado:** só tinha o token temporário da Vercel CLI, que o jogo não usa. `.gitignore` e `.vercelignore` continuam ignorando `.env*`.
 - **README** reescrito em português.
 - **Ícone da aba:** `public/favicon.svg` é a poção do **Design Fiction** (escolha do usuário), tirada da arte vetorizada da equipe (`src/arte.ts`, centralizada num quadrado). Antes foi o logo do Vite e, por pouco tempo, o frasco da capa. Conferido em 16, 32, 64 e 128 px, em fundo claro e escuro.
+- **Contagem de acessos (22/12/2026):** Vercel Web Analytics, ativado pelo usuário no painel. O `src/main.tsx` carrega `/_vercel/insights/script.js` só em produção (no localhost não). Sem cookies e sem nada visível no site; os números ficam em *Vercel → projeto ideatron → Analytics*. Plano Hobby: até 50.000 eventos por mês; passando disso, a contagem pausa até o mês seguinte. Conta visitas, não ações dentro do jogo (eventos personalizados exigem o plano Pro). Conferido no ar: o envio da visita (`/_vercel/insights/view`) responde 200 e a CSP não bloqueia.
 - **Publicação depois do git:** o usuário conectou o GitHub na conta da Vercel, e o `npx vercel deploy --prod` voltou a funcionar direto da pasta do projeto.
 
 ## Nome do jogo
