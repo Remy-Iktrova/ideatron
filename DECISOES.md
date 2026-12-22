@@ -162,7 +162,7 @@ O usuário quer que a arte fique **igual** às imagens da equipe, e reclamou de 
 
 ## Site publicado (Vercel)
 
-- **Código no GitHub:** https://github.com/Remy-Iktrova/ideatron (privado, ramo `main`), criado em 22/12/2026. Os commits deste computador usam o e-mail "noreply" do GitHub, para não expor o e-mail pessoal. O `.gitignore` deixa de fora `.env*`, `.vercel/`, `node_modules/`, `dist/` e as saídas de inspeção dos scripts.
+- **Código no GitHub:** https://github.com/Remy-Iktrova/ideatron (público desde 22/12/2026, a pedido do usuário; ramo `main`). Os commits deste computador usam o e-mail "noreply" do GitHub, para não expor o e-mail pessoal. O `.gitignore` deixa de fora `.env*`, `.vercel/`, `node_modules/`, `dist/` e as saídas de inspeção dos scripts.
 - **Endereço:** https://ideatron-dipad.vercel.app (o usuário trocou o domínio; o primeiro era ideatron-gamma.vercel.app), projeto `ideatron` na equipe `iktrovato` da Vercel. Publicado em 22/12/2026. O caminho do code layer no Figma não funcionou: os botões não respondiam.
 - **Publicação recusada depois do git (22/12/2026):** com a pasta virando repositório, a Vercel CLI passou a mandar o autor do commit (conta Remy-Iktrova do GitHub), que não está ligado à conta da Vercel, e a publicação foi recusada ("The commit author doesn't have access to this team"). Solução definitiva: conectar o GitHub na conta da Vercel. Paliativo usado: publicar a partir de uma cópia da pasta sem `.git`.
 - **Como atualizar:** na pasta do projeto, rodar `npx vercel deploy --prod`. A Vercel instala as dependências e roda `npm run build` sozinha. A pasta já está ligada ao projeto (`.vercel/`).
